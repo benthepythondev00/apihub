@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "apihub": {
+      "command": "python",
+      "args": ["server.py"],
+      "env": {
+        "APIHUB_API_KEY": "ahk_YOUR_APIHUB_KEY"
+      }
+    }
+  }
+}

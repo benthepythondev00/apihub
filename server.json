@@ -1,0 +1,74 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.benthepythondev00/apihub",
+  "title": "APIHub Data Services: Reddit Archive, Real Estate, Jobs & 15 APIs MCP Server",
+  "description": "15 APIHub data services, 218 POST endpoints: Reddit archive, real estate, jobs, social and reviews.",
+  "repository": {
+    "url": "https://github.com/benthepythondev00/apihub",
+    "source": "github"
+  },
+  "websiteUrl": "https://listingrail.com/apihub/",
+  "icons": [
+    {
+      "src": "https://listingrail.com/favicon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ],
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://listingrail.com/apihub/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "APIHub API key from https://apihub.io/ (sent as 'Bearer ahk_...'). initialize, tools/list, list_apihub_services and get_apihub_endpoint are keyless; tools/call forwards your APIHub key to https://proxy.apihub.io/<service>/<endpoint path> and bills your APIHub account at the endpoint's per-request price. Each service includes 20 free calls a month.",
+          "placeholder": "Bearer ahk_...",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "auth": {
+        "type": "bearer",
+        "header": "Authorization",
+        "format": "Bearer ahk_...",
+        "signupUrl": "https://apihub.io/"
+      },
+      "tools": [
+        "list_apihub_services",
+        "get_apihub_endpoint",
+        "apihub_business_leads_contacts_data",
+        "apihub_business_software_macro_crypto_data",
+        "apihub_cars_vehicles_salvage_auction_data",
+        "apihub_cricket_live_scores_scorecards_data",
+        "apihub_developer_tools_datasets_crypto_data",
+        "apihub_jobs_data_boards_ats",
+        "apihub_open_data_research_sports",
+        "apihub_real_estate_listings_data",
+        "apihub_reddit_posts_comments_archive",
+        "apihub_reviews_travel_transit_data",
+        "apihub_search_trends_keywords_seo_data",
+        "apihub_shopping_classifieds_game_catalog_data",
+        "apihub_social_ads_web_tools_data",
+        "apihub_social_music_creator_data",
+        "apihub_stock_market_sec_filings_data"
+      ],
+      "services": 15,
+      "endpoints": 218,
+      "pricing": {
+        "note": "20 free calls a month per service, then the per-request price on each endpoint ($0.000900 to $0.093738 per call for the 218 endpoints).",
+        "catalogue": "https://listingrail.com/apihub/"
+      },
+      "documentationUrl": "https://listingrail.com/apihub/",
+      "apisJsonUrl": "https://listingrail.com/apihub/apis.json",
+      "privacyPolicyUrl": "https://listingrail.com/privacy/"
+    }
+  }
+}
