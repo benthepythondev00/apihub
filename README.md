@@ -1,6 +1,6 @@
-# APIHub MCP Server: 15 Data Services, 218 Endpoints
+# APIHub MCP Server: 16 Data Services, 398 Endpoints
 
-MCP server for the 15 APIHub data services (218 POST endpoints) published by benthepythondev: Reddit archive, real estate listings, jobs, social and creator data, reviews, travel and transit, business leads, crypto, developer tools and open data.
+MCP server for the 16 APIHub data services (398 POST endpoints) published by benthepythondev: Reddit archive, real estate listings, jobs, social and creator data, reviews, travel and transit, business leads, crypto, developer tools, open data and ad library data.
 
 Two free discovery tools (`list_apihub_services`, `get_apihub_endpoint`) and one tool per APIHub service. Each service tool selects an endpoint actor and POSTs its JSON body to `https://proxy.apihub.io/<service>/<endpoint path>` with your APIHub API key. No data is cached or stored.
 
@@ -35,31 +35,32 @@ Hosted Streamable HTTP endpoint on Listingrail: `https://listingrail.com/apihub/
 
 | Tool | What it does | Cost |
 |---|---|---|
-| `list_apihub_services` | Lists the 15 services with slugs, descriptions, endpoints, per-request prices, free monthly call allowance and OpenAPI 3.1 URLs | Free |
+| `list_apihub_services` | Lists the 16 services with slugs, descriptions, endpoints, per-request prices, free monthly call allowance and OpenAPI 3.1 URLs | Free |
 | `get_apihub_endpoint` | Returns the description, input schema, example JSON body, price and proxy URL for one endpoint actor slug | Free |
-| `apihub_<service>` (15 tools) | Calls one endpoint of that service with `{endpoint, input}` | Per-request price on your APIHub account |
+| `apihub_<service>` (16 tools) | Calls one endpoint of that service with `{endpoint, input}` | Per-request price on your APIHub account |
 
-Get an APIHub API key at [apihub.io](https://apihub.io/). Every active service includes 20 free calls a month per service, then bills the per-request price shown in the endpoint schema. Empty or failed reads follow APIHub's billing.
+Get an APIHub API key at [apihub.io](https://apihub.io/). Most services include 20 free calls a month, then bill the per-request price shown in the endpoint schema; ad-library-and-content-data, business-software-macro-crypto-data, developer-tools-datasets-crypto-data, open-data-research-sports, shopping-classifieds-game-catalog-data and social-music-creator-data are paid-only. Empty or failed reads follow APIHub's billing.
 
 ## Services
 
-| Service | Tool | Endpoints | Per request |
-|---|---|---|---|
-| Business Leads and Contact Data API | `apihub_business_leads_contacts_data` | 17 | $0.003067 to $0.036320 |
-| Business, Software, Macro & Crypto Data API | `apihub_business_software_macro_crypto_data` | 20 | $0.002089 to $0.021645 |
-| Cars, Used Vehicles & Salvage Auction Data API | `apihub_cars_vehicles_salvage_auction_data` | 3 | $0.002969 to $0.008725 |
-| Cricket Live Scores & Scorecards Data API | `apihub_cricket_live_scores_scorecards_data` | 1 | $0.002756 |
-| Developer Tools, Datasets & Market Data API | `apihub_developer_tools_datasets_crypto_data` | 20 | $0.001423 to $0.010134 |
-| Jobs Data API | `apihub_jobs_data_boards_ats` | 33 | $0.002312 to $0.027000 |
-| Open Data, Research & Sports API | `apihub_open_data_research_sports` | 5 | $0.002178 to $0.018000 |
-| Real Estate Listings API | `apihub_real_estate_listings_data` | 20 | $0.000900 to $0.025978 |
-| Reddit Archive & Data API | `apihub_reddit_posts_comments_archive` | 5 | $0.005000 to $0.024178 |
-| Reviews, Flights and Transit Data | `apihub_reviews_travel_transit_data` | 19 | $0.000900 to $0.004489 |
-| Search, Trends, Keywords & SEO Data API | `apihub_search_trends_keywords_seo_data` | 6 | $0.002134 to $0.004500 |
-| Shopping, Classifieds and Game Catalog Data | `apihub_shopping_classifieds_game_catalog_data` | 20 | $0.001912 to $0.018135 |
-| Social, Ads and Web Tools Data API | `apihub_social_ads_web_tools_data` | 36 | $0.001645 to $0.093738 |
-| Social and Creator Data API | `apihub_social_music_creator_data` | 11 | $0.001778 to $0.009000 |
-| Stock Market and SEC Filings Data API | `apihub_stock_market_sec_filings_data` | 2 | $0.005000 to $0.005023 |
+| Service | Tool | Endpoints | Per request | Free monthly calls |
+|---|---|---|---|---|
+| Ad Library API: Facebook, Instagram, LinkedIn, Google Ads, ads.txt, Framer, Substack, Openverse | `apihub_ad_library_and_content_data` | 8 | $0.001689 to $0.027000 | 0 |
+| Business Leads and Contact Data API: Google Maps, LinkedIn, Gelbe Seiten, Websites | `apihub_business_leads_contacts_data` | 19 | $0.002223 to $0.036320 | 20 |
+| Business, Software, Crypto & Open Data API: 40 Sources | `apihub_business_software_macro_crypto_data` | 40 | $0.000900 to $0.027000 | 0 |
+| Cars, Used Vehicles & Salvage Auction Data API: Cars.com, AutoScout24, IAAI | `apihub_cars_vehicles_salvage_auction_data` | 3 | $0.002969 to $0.008725 | 20 |
+| Sports Scores & Tennis Data API: Cricbuzz Cricket, Flashscore Live Scores, ATP & WTA | `apihub_cricket_live_scores_scorecards_data` | 3 | $0.002712 to $0.006489 | 20 |
+| Developer Tools, Public Data & Market API: RDAP, HuggingFace, NASA, NHL, Jobs | `apihub_developer_tools_datasets_crypto_data` | 77 | $0.001423 to $0.013140 | 0 |
+| Jobs Data API: The Muse, Remote Boards, ATS and Career Sites | `apihub_jobs_data_boards_ats` | 37 | $0.002312 to $0.027000 | 0 |
+| Open Data & Science API: WHO Health, V&A Museum, Sleeper NFL, RxNav, USGS, Weather, Sports | `apihub_open_data_research_sports` | 38 | $0.001956 to $0.018000 | 0 |
+| Real Estate Listings API: Zillow, Zumper, Rightmove, Idealista & More | `apihub_real_estate_listings_data` | 35 | $0.000900 to $0.025978 | 20 |
+| Reddit Archive & Data API: Historical Reddit Posts, Comments, Search | `apihub_reddit_posts_comments_archive` | 6 | $0.005000 to $0.222223 | 20 |
+| Reviews, Flights and Transit Data | `apihub_reviews_travel_transit_data` | 19 | $0.000900 to $0.004489 | 20 |
+| Search, Trends, Keywords & SEO Data API: Google Images, Trends, Pinterest, Shopify, DNS | `apihub_search_trends_keywords_seo_data` | 6 | $0.002134 to $0.004500 | 20 |
+| Shopping, Classifieds, Trading Cards & App Directory Data API: 30 Sources | `apihub_shopping_classifieds_game_catalog_data` | 30 | $0.000900 to $0.027000 | 0 |
+| Social, Ads and Web Tools Data API: Instagram, TikTok, Facebook, Threads, Douyin | `apihub_social_ads_web_tools_data` | 43 | $0.001645 to $0.093738 | 20 |
+| Social, Creator & Culture Data API: Telegram, X, Pinterest, Snapchat, Bilibili, Anime, Museums | `apihub_social_music_creator_data` | 32 | $0.000900 to $0.025650 | 0 |
+| Stock Market and SEC Filings Data API: Yahoo Finance quotes, fundamentals, EDGAR filings | `apihub_stock_market_sec_filings_data` | 2 | $0.005000 to $0.005023 | 20 |
 
 See `catalogue.json` for every endpoint, its input schema, example body and exact per-request price. The hosted catalogue is at `https://listingrail.com/apihub/` with `apis.json`, `llms.txt`, `README.md` and an OpenAPI 3.1 spec for each service.
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""APIHub MCP server: 15 APIHub data services (218 POST endpoints) published by benthepythondev.
+"""APIHub MCP server: 16 APIHub data services (398 POST endpoints) published by benthepythondev.
 
 Standard input/output MCP server. Reads catalogue.json next to this file, exposes two free discovery tools
 (list_apihub_services, get_apihub_endpoint) and one tool per APIHub service. tools/call POSTs the JSON body to the

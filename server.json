@@ -1,8 +1,8 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.benthepythondev00/apihub",
-  "title": "APIHub Data Services: Reddit Archive, Real Estate, Jobs & 15 APIs MCP Server",
-  "description": "15 APIHub data services, 218 POST endpoints: Reddit archive, real estate, jobs, social and reviews.",
+  "title": "APIHub Data Services: Reddit Archive, Real Estate, Jobs & 16 APIs MCP Server",
+  "description": "16 APIHub data services, 398 POST endpoints: Reddit archive, real estate, jobs, social and reviews.",
   "repository": {
     "url": "https://github.com/benthepythondev00/apihub",
     "source": "github"
@@ -17,7 +17,7 @@
       ]
     }
   ],
-  "version": "1.0.0",
+  "version": "1.0.1",
   "remotes": [
     {
       "type": "streamable-http",
@@ -25,7 +25,7 @@
       "headers": [
         {
           "name": "Authorization",
-          "description": "APIHub API key from https://apihub.io/ (sent as 'Bearer ahk_...'). initialize, tools/list, list_apihub_services and get_apihub_endpoint are keyless; tools/call forwards your APIHub key to https://proxy.apihub.io/<service>/<endpoint path> and bills your APIHub account at the endpoint's per-request price. Each service includes 20 free calls a month.",
+          "description": "APIHub API key from https://apihub.io/ (sent as 'Bearer ahk_...'). initialize, tools/list, list_apihub_services and get_apihub_endpoint are keyless; tools/call forwards your APIHub key to https://proxy.apihub.io/<service>/<endpoint path> and bills your APIHub account at the endpoint's per-request price. Most services include 20 free calls a month; ad-library-and-content-data, business-software-macro-crypto-data, developer-tools-datasets-crypto-data, open-data-research-sports, shopping-classifieds-game-catalog-data, jobs-data-boards-ats and social-music-creator-data have no free tier.",
           "placeholder": "Bearer ahk_...",
           "isRequired": true,
           "isSecret": true
@@ -44,6 +44,7 @@
       "tools": [
         "list_apihub_services",
         "get_apihub_endpoint",
+        "apihub_ad_library_and_content_data",
         "apihub_business_leads_contacts_data",
         "apihub_business_software_macro_crypto_data",
         "apihub_cars_vehicles_salvage_auction_data",
@@ -60,10 +61,10 @@
         "apihub_social_music_creator_data",
         "apihub_stock_market_sec_filings_data"
       ],
-      "services": 15,
-      "endpoints": 218,
+      "services": 16,
+      "endpoints": 398,
       "pricing": {
-        "note": "20 free calls a month per service, then the per-request price on each endpoint ($0.000900 to $0.093738 per call for the 218 endpoints).",
+        "note": "20 free calls a month on most services (ad-library-and-content-data, business-software-macro-crypto-data, developer-tools-datasets-crypto-data, open-data-research-sports, shopping-classifieds-game-catalog-data, jobs-data-boards-ats and social-music-creator-data have no free tier), then the per-request price on each endpoint ($0.000900 to $0.222223 per call for the 398 endpoints).",
         "catalogue": "https://listingrail.com/apihub/"
       },
       "documentationUrl": "https://listingrail.com/apihub/",
