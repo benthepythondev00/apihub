@@ -39,7 +39,40 @@ Hosted Streamable HTTP endpoint on Listingrail: `https://listingrail.com/apihub/
 | `get_apihub_endpoint` | Returns the description, input schema, example JSON body, price and proxy URL for one endpoint actor slug | Free |
 | `apihub_<service>` (16 tools) | Calls one endpoint of that service with `{endpoint, input}` | Per-request price on your APIHub account |
 
-Get an APIHub API key at [apihub.io](https://apihub.io/). Most services include 20 free calls a month, then bill the per-request price shown in the endpoint schema; ad-library-and-content-data, business-software-macro-crypto-data, developer-tools-datasets-crypto-data, open-data-research-sports, shopping-classifieds-game-catalog-data and social-music-creator-data are paid-only. Empty or failed reads follow APIHub's billing.
+Get an APIHub API key at [apihub.io](https://apihub.io/). Nine services include 20 free calls a month, then bill the per-request price shown in the endpoint schema; ad-library-and-content-data, business-software-macro-crypto-data, developer-tools-datasets-crypto-data, jobs-data-boards-ats, open-data-research-sports, shopping-classifieds-game-catalog-data and social-music-creator-data are paid-only. Empty or failed reads follow APIHub's billing.
+
+## Manifest and client configs
+
+- MCP manifest: `https://listingrail.com/apihub/.well-known/mcp.json` and `.well-known/mcp.json` in this repository. It lists all 18 tools with argument schemas, 8 example prompts, the transport and auth rules, and a real keyless free sample call captured on 2026-12-23.
+- Official MCP Registry entry: `io.github.benthepythondev00/apihub` v1.0.1 (`server.json`).
+- Glama connector: https://glama.ai/mcp/connectors/io.github.benthepythondev00/apihub
+
+Claude Desktop (`claude_desktop_config.json`), Cursor (`~/.cursor/mcp.json`) and any Streamable HTTP client:
+
+```json
+{
+  "mcpServers": {
+    "apihub": {
+      "url": "https://listingrail.com/apihub/mcp",
+      "headers": { "Authorization": "Bearer ahk_YOUR_APIHUB_KEY" }
+    }
+  }
+}
+```
+
+Claude Code:
+
+```bash
+claude mcp add --transport http apihub https://listingrail.com/apihub/mcp --header "Authorization: Bearer ahk_YOUR_APIHUB_KEY"
+```
+
+Codex (`~/.codex/config.toml`):
+
+```toml
+[mcp_servers.apihub]
+url = "https://listingrail.com/apihub/mcp"
+http_headers = { Authorization = "Bearer ahk_YOUR_APIHUB_KEY" }
+```
 
 ## Services
 
@@ -66,7 +99,15 @@ See `catalogue.json` for every endpoint, its input schema, example body and exac
 
 ## Example call
 
-First get the endpoint schema:
+Free keyless call (no API key) that returns the endpoint schema, example body and price:
+
+```bash
+curl -s https://listingrail.com/apihub/mcp \
+  -H "Content-Type: application/json" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_apihub_endpoint","arguments":{"endpoint":"reddit-archive-scraper"}}}'
+```
+
+Tool arguments:
 
 ```json
 {"tool": "get_apihub_endpoint", "arguments": {"endpoint": "reddit-archive-scraper"}}

@@ -3,6 +3,7 @@
  "description": "16 APIHub services (398 POST endpoints) published by benthepythondev: Reddit archive, real estate listings, jobs, social and creator data, reviews, travel and transit, leads, business, crypto, developer and open data, all returned as JSON rows.",
  "modified": "2026-12-23",
  "mcpEndpoint": "https://listingrail.com/apihub/mcp",
+ "mcpManifest": "https://listingrail.com/apihub/.well-known/mcp.json",
  "documentation": "https://listingrail.com/apihub/",
  "apisJson": "https://listingrail.com/apihub/apis.json",
  "repo": "https://github.com/benthepythondev00/apihub",

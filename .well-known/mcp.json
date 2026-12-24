@@ -1,0 +1,1522 @@
+{
+ "schemaVersion": "1.0",
+ "name": "io.github.benthepythondev00/apihub",
+ "registryName": "io.github.benthepythondev00/apihub",
+ "title": "APIHub Data Services: Reddit Archive, Real Estate, Jobs & 16 APIs MCP Server",
+ "description": "16 APIHub data services, 398 POST endpoints: Reddit archive, real estate, jobs, social and reviews.",
+ "version": "1.0.1",
+ "websiteUrl": "https://listingrail.com/apihub/",
+ "documentationUrl": "https://listingrail.com/apihub/",
+ "repository": {
+  "url": "https://github.com/benthepythondev00/apihub",
+  "source": "github"
+ },
+ "icons": [
+  {
+   "src": "https://listingrail.com/favicon.svg",
+   "mimeType": "image/svg+xml",
+   "sizes": [
+    "any"
+   ]
+  }
+ ],
+ "registryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.benthepythondev00%2Fapihub/versions/latest",
+ "serverUrl": "https://listingrail.com/apihub/mcp",
+ "endpoint": "https://listingrail.com/apihub/mcp",
+ "transport": {
+  "type": "streamable-http",
+  "endpoint": "https://listingrail.com/apihub/mcp",
+  "protocolVersion": "2025-06-18",
+  "supportedProtocolVersions": [
+   "2025-11-25",
+   "2025-06-18",
+   "2025-03-26",
+   "2024-11-05"
+  ]
+ },
+ "remotes": [
+  {
+   "type": "streamable-http",
+   "url": "https://listingrail.com/apihub/mcp",
+   "headers": [
+    {
+     "name": "Authorization",
+     "description": "APIHub API key from https://apihub.io/ (sent as 'Bearer ahk_...'). initialize, tools/list, list_apihub_services and get_apihub_endpoint are keyless; tools/call forwards your APIHub key to https://proxy.apihub.io/<service>/<endpoint path> and bills your APIHub account at the endpoint's per-request price. Most services include 20 free calls a month; ad-library-and-content-data, business-software-macro-crypto-data, developer-tools-datasets-crypto-data, open-data-research-sports, shopping-classifieds-game-catalog-data, jobs-data-boards-ats and social-music-creator-data have no free tier.",
+     "placeholder": "Bearer ahk_...",
+     "isRequired": true,
+     "isSecret": true
+    }
+   ]
+  }
+ ],
+ "authentication": {
+  "required": true,
+  "keylessMethods": [
+   "initialize",
+   "ping",
+   "tools/list",
+   "resources/list",
+   "prompts/list"
+  ],
+  "keylessTools": [
+   "list_apihub_services",
+   "get_apihub_endpoint"
+  ],
+  "bearer": {
+   "header": "Authorization",
+   "scheme": "Bearer",
+   "keyPrefix": "ahk_",
+   "signupUrl": "https://apihub.io/",
+   "note": "Only tools/call on apihub_<service> tools needs an APIHub API key. The wrapper forwards the key to https://proxy.apihub.io/<service>/<endpoint path> and APIHub bills the call at the endpoint's per-request price."
+  }
+ },
+ "capabilities": {
+  "tools": {
+   "listChanged": false
+  }
+ },
+ "tools": [
+  {
+   "name": "list_apihub_services",
+   "title": "List APIHub data services",
+   "description": "Free. Lists the 16 APIHub data services published by benthepythondev with slugs, descriptions, endpoints, per-request prices, free monthly calls and OpenAPI 3.1 URLs.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {}
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "get_apihub_endpoint",
+   "title": "Get APIHub endpoint input schema",
+   "description": "Free. Returns the description, input schema, example body, price and proxy URL for one APIHub endpoint actor slug.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "endpoint": {
+      "type": "string",
+      "description": "APIHub endpoint actor slug, for example reddit-archive-scraper."
+     }
+    },
+    "required": [
+     "endpoint"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "apihub_ad_library_and_content_data",
+   "title": "Ad Library API: Facebook, Instagram, LinkedIn, Google Ads, ads.txt, Framer, Subs",
+   "description": "Ad library API and content data API: 8 POST endpoints returning synchronous JSON for Meta Ad Library Facebook ads and Instagram ads, LinkedIn ads from the LinkedIn Ad Library, Google Ads Transparency Center ads, app-ads.txt and ads.txt seller records, Framer... 8 endpoints: ads-txt-scraper, app-ads-txt-scraper, framer-marketplace-scraper, google-ads-transparency-scraper, linkedin-ad-library-scraper, meta-ad-library-scraper, openverse-media-scraper, substack-posts-scraper. $0.001689 to $0.027000 per request; 0 free calls/month. Call get_apihub_endpoint for the endpoint input schema and example body, then pass endpoint and input here. Send your APIHub API key from https://apihub.io/ as Authorization: Bearer ahk_... on tools/call.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "endpoint": {
+      "type": "string",
+      "enum": [
+       "ads-txt-scraper",
+       "app-ads-txt-scraper",
+       "framer-marketplace-scraper",
+       "google-ads-transparency-scraper",
+       "linkedin-ad-library-scraper",
+       "meta-ad-library-scraper",
+       "openverse-media-scraper",
+       "substack-posts-scraper"
+      ],
+      "description": "APIHub endpoint actor slug: ads-txt-scraper, app-ads-txt-scraper, framer-marketplace-scraper, google-ads-transparency-scraper, linkedin-ad-library-scraper, meta-ad-library-scraper, openverse-media-scraper, substack-posts-scraper."
+     },
+     "input": {
+      "type": "object",
+      "description": "JSON request body for the endpoint. Call get_apihub_endpoint for its input schema and example body; {} runs the endpoint defaults."
+     }
+    },
+    "required": [
+     "endpoint"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "openWorldHint": true
+   }
+  },
+  {
+   "name": "apihub_business_leads_contacts_data",
+   "title": "Business Leads and Contact Data API: Google Maps, LinkedIn, Gelbe Seiten, Websit",
+   "description": "Business leads and contact data in one API: Google Maps businesses with website emails, phones and socials, websites profiled for contacts, tech stack and MX records, public LinkedIn company pages, local.ch and Gelbe Seiten directories, RandomUser fake user... 19 endpoints: atlassian-marketplace-apps-scraper, business-contact-scraper, countriesnow-capitals-scraper, cpsc-product-recalls-scraper, dribbble-designers-scraper, gelbe-seiten-scraper, geonames-search-scraper, google-maps-business-scraper, google-maps-email-scraper, hipolabs-universities-scraper, linkedin-company-scraper, mx-records-checker, nager-date-holidays-scraper, nationalize-name-scraper, photon-komoot-geocode-scraper, randomuser-results-scraper, tech-stack-detector, uk-postcodes-scraper, website-contact-extractor. $0.002223 to $0.036320 per request; 20 free calls/month. Call get_apihub_endpoint for the endpoint input schema and example body, then pass endpoint and input here. Send your APIHub API key from https://apihub.io/ as Authorization: Bearer ahk_... on tools/call.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "endpoint": {
+      "type": "string",
+      "enum": [
+       "atlassian-marketplace-apps-scraper",
+       "business-contact-scraper",
+       "countriesnow-capitals-scraper",
+       "cpsc-product-recalls-scraper",
+       "dribbble-designers-scraper",
+       "gelbe-seiten-scraper",
+       "geonames-search-scraper",
+       "google-maps-business-scraper",
+       "google-maps-email-scraper",
+       "hipolabs-universities-scraper",
+       "linkedin-company-scraper",
+       "mx-records-checker",
+       "nager-date-holidays-scraper",
+       "nationalize-name-scraper",
+       "photon-komoot-geocode-scraper",
+       "randomuser-results-scraper",
+       "tech-stack-detector",
+       "uk-postcodes-scraper",
+       "website-contact-extractor"
+      ],
+      "description": "APIHub endpoint actor slug: atlassian-marketplace-apps-scraper, business-contact-scraper, countriesnow-capitals-scraper, cpsc-product-recalls-scraper, dribbble-designers-scraper, gelbe-seiten-scraper, geonames-search-scraper, google-maps-business-scraper, google-maps-email-scraper, hipolabs-universities-scraper, linkedin-company-scraper, mx-records-checker, nager-date-holidays-scraper, nationalize-name-scraper, photon-komoot-geocode-scraper, randomuser-results-scraper, tech-stack-detector, uk-postcodes-scraper, website-contact-extractor."
+     },
+     "input": {
+      "type": "object",
+      "description": "JSON request body for the endpoint. Call get_apihub_endpoint for its input schema and example body; {} runs the endpoint defaults."
+     }
+    },
+    "required": [
+     "endpoint"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "openWorldHint": true
+   }
+  },
+  {
+   "name": "apihub_business_software_macro_crypto_data",
+   "title": "Business, Software, Crypto & Open Data API: 40 Sources",
+   "description": "Pay-per-call business data API, crypto market data API and open data API: 40 POST endpoints returning synchronous JSON rows, no login or upstream API key, paid per call via APIHub credits or x402 (USDC on Base), no free tier. 40 endpoints: alternative-me-fng-scraper, austin-open-data-scraper, bank-of-canada-series-scraper, bitstamp-market-data-scraper, blockchain-info-stats-scraper, blockchain-ticker-scraper, blockchair-stats-scraper, blockcypher-btc-scraper, blockstream-blocks-scraper, bybit-market-data-scraper, cftc-market-reports-scraper, coinlore-market-scraper, coinlore-tickers-scraper, coinpaprika-market-scraper, dexscreener-pairs-scraper, epa-echo-facilities-scraper, exchange-rate-api-scraper, finland-open-data-scraper, frankfurter-exchange-rates-scraper, geckoterminal-pools-scraper, gemini-market-data-scraper, grants-gov-opportunities-scraper, imf-economic-indicators-scraper, kraken-market-data-scraper, kucoin-currencies-scraper, kucoin-market-data-scraper, levels-fyi-companies-scraper, mempool-bitcoin-blocks-scraper, new-orleans-open-data-scraper, nhtsa-vin-decoder, okx-market-data-scraper, open-er-api-scraper, reclame-aqui-complaints-scraper, saashub-software-scraper, sourceforge-software-scraper, startupfast-startups-scraper, treasury-fiscal-data-scraper, trustmrr-startups-scraper, vancouver-open-data-scraper, vies-vat-validator. $0.000900 to $0.027000 per request; 0 free calls/month. Call get_apihub_endpoint for the endpoint input schema and example body, then pass endpoint and input here. Send your APIHub API key from https://apihub.io/ as Authorization: Bearer ahk_... on tools/call.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "endpoint": {
+      "type": "string",
+      "enum": [
+       "alternative-me-fng-scraper",
+       "austin-open-data-scraper",
+       "bank-of-canada-series-scraper",
+       "bitstamp-market-data-scraper",
+       "blockchain-info-stats-scraper",
+       "blockchain-ticker-scraper",
+       "blockchair-stats-scraper",
+       "blockcypher-btc-scraper",
+       "blockstream-blocks-scraper",
+       "bybit-market-data-scraper",
+       "cftc-market-reports-scraper",
+       "coinlore-market-scraper",
+       "coinlore-tickers-scraper",
+       "coinpaprika-market-scraper",
+       "dexscreener-pairs-scraper",
+       "epa-echo-facilities-scraper",
+       "exchange-rate-api-scraper",
+       "finland-open-data-scraper",
+       "frankfurter-exchange-rates-scraper",
+       "geckoterminal-pools-scraper",
+       "gemini-market-data-scraper",
+       "grants-gov-opportunities-scraper",
+       "imf-economic-indicators-scraper",
+       "kraken-market-data-scraper",
+       "kucoin-currencies-scraper",
+       "kucoin-market-data-scraper",
+       "levels-fyi-companies-scraper",
+       "mempool-bitcoin-blocks-scraper",
+       "new-orleans-open-data-scraper",
+       "nhtsa-vin-decoder",
+       "okx-market-data-scraper",
+       "open-er-api-scraper",
+       "reclame-aqui-complaints-scraper",
+       "saashub-software-scraper",
+       "sourceforge-software-scraper",
+       "startupfast-startups-scraper",
+       "treasury-fiscal-data-scraper",
+       "trustmrr-startups-scraper",
+       "vancouver-open-data-scraper",
+       "vies-vat-validator"
+      ],
+      "description": "APIHub endpoint actor slug: alternative-me-fng-scraper, austin-open-data-scraper, bank-of-canada-series-scraper, bitstamp-market-data-scraper, blockchain-info-stats-scraper, blockchain-ticker-scraper, blockchair-stats-scraper, blockcypher-btc-scraper, blockstream-blocks-scraper, bybit-market-data-scraper, cftc-market-reports-scraper, coinlore-market-scraper, coinlore-tickers-scraper, coinpaprika-market-scraper, dexscreener-pairs-scraper, epa-echo-facilities-scraper, exchange-rate-api-scraper, finland-open-data-scraper, frankfurter-exchange-rates-scraper, geckoterminal-pools-scraper, gemini-market-data-scraper, grants-gov-opportunities-scraper, imf-economic-indicators-scraper, kraken-market-data-scraper, kucoin-currencies-scraper, kucoin-market-data-scraper, levels-fyi-companies-scraper, mempool-bitcoin-blocks-scraper, new-orleans-open-data-scraper, nhtsa-vin-decoder, okx-market-data-scraper, open-er-api-scraper, reclame-aqui-complaints-scraper, saashub-software-scraper, sourceforge-software-scraper, startupfast-startups-scraper, treasury-fiscal-data-scraper, trustmrr-startups-scraper, vancouver-open-data-scraper, vies-vat-validator."
+     },
+     "input": {
+      "type": "object",
+      "description": "JSON request body for the endpoint. Call get_apihub_endpoint for its input schema and example body; {} runs the endpoint defaults."
+     }
+    },
+    "required": [
+     "endpoint"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "openWorldHint": true
+   }
+  },
+  {
+   "name": "apihub_cars_vehicles_salvage_auction_data",
+   "title": "Cars, Used Vehicles & Salvage Auction Data API: Cars.com, AutoScout24, IAAI",
+   "description": "JSON API for US and European vehicle listings and salvage auto auctions: Cars.com dealer inventory with deal ratings, CARFAX flags, and 0-100 flip scores; AutoScout24 European car listings with price, mileage, fuel, and dealer info; and IAAI salvage auction... 3 endpoints: autoscout24-scraper, cars-com-scraper, iaai-vehicle-scraper. $0.002969 to $0.008725 per request; 20 free calls/month. Call get_apihub_endpoint for the endpoint input schema and example body, then pass endpoint and input here. Send your APIHub API key from https://apihub.io/ as Authorization: Bearer ahk_... on tools/call.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "endpoint": {
+      "type": "string",
+      "enum": [
+       "autoscout24-scraper",
+       "cars-com-scraper",
+       "iaai-vehicle-scraper"
+      ],
+      "description": "APIHub endpoint actor slug: autoscout24-scraper, cars-com-scraper, iaai-vehicle-scraper."
+     },
+     "input": {
+      "type": "object",
+      "description": "JSON request body for the endpoint. Call get_apihub_endpoint for its input schema and example body; {} runs the endpoint defaults."
+     }
+    },
+    "required": [
+     "endpoint"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "openWorldHint": true
+   }
+  },
+  {
+   "name": "apihub_cricket_live_scores_scorecards_data",
+   "title": "Sports Scores & Tennis Data API: Cricbuzz Cricket, Flashscore Live Scores, ATP &",
+   "description": "Multi-sport live scores API, Flashscore scraper API and tennis API: Cricbuzz cricket scores API, Flashscore live scores and results for 16 sports (football, tennis, basketball, hockey, cricket, baseball, handball, volleyball, darts, esports), and ATP and WTA... 3 endpoints: cricbuzz-scraper, flashscore-scraper, tennis-data-scraper. $0.002712 to $0.006489 per request; 20 free calls/month. Call get_apihub_endpoint for the endpoint input schema and example body, then pass endpoint and input here. Send your APIHub API key from https://apihub.io/ as Authorization: Bearer ahk_... on tools/call.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "endpoint": {
+      "type": "string",
+      "enum": [
+       "cricbuzz-scraper",
+       "flashscore-scraper",
+       "tennis-data-scraper"
+      ],
+      "description": "APIHub endpoint actor slug: cricbuzz-scraper, flashscore-scraper, tennis-data-scraper."
+     },
+     "input": {
+      "type": "object",
+      "description": "JSON request body for the endpoint. Call get_apihub_endpoint for its input schema and example body; {} runs the endpoint defaults."
+     }
+    },
+    "required": [
+     "endpoint"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "openWorldHint": true
+   }
+  },
+  {
+   "name": "apihub_developer_tools_datasets_crypto_data",
+   "title": "Developer Tools, Public Data & Market API: RDAP, HuggingFace, NASA, NHL, Jobs",
+   "description": "Pay-per-call JSON API for developer tools, datasets, package registries, social/game data, threat intel, weather, jobs, open data, geo/IP lookups, Nominatim API geocoding, NuGet API package search, public holidays, space weather, hockey, and crypto/forex. 77 endpoints: 7timer-astro-scraper, 7timer-civil-api-scraper, 7timer-civil-scraper, ansible-galaxy-search-scraper, apis-guru-scraper, arbeitnow-api-jobs-list2-scraper, arbeitnow-job-board-scraper, archlinux-packages-scraper, artifacthub-packages-scraper, bioconductor-packages-scraper, biotools-registry-scraper, bitfinex-tickers-scraper, bitstamp-pairs-scraper, carbon-intensity-genmix-scraper, cisa-cyber-advisories-scraper, cran-packages-scraper, datacite-dois-scraper, doaj-journals-scraper, domain-intelligence-scraper, facebook-marketplace-scraper, feodo-malware-ips-scraper, first-epss-scores-scraper, forex-exchange-intelligence, frankfurter-latest-scraper, futuretools-ai-tools-scraper, gateio-tickers-scraper, gemini-pricefeed-scraper, gemini-symbols-list-scraper, homebrew-casks-list2-scraper, homebrew-casks-scraper, homebrew-formulae-api-scraper, hp-api-characters-scraper, hp-api-houses-scraper, hp-api-staff-scraper, hp-api-students-scraper, htx-symbols-scraper, huggingface-datasets-scraper, huggingface-spaces-scraper, iana-service-names-scraper, icanhazdadjoke-search-scraper, inaturalist-observations-scraper, inaturalist-places-scraper, inaturalist-places-search-scraper, ipwho-is-lookup-scraper, japan-data-go-scraper, jetbrains-plugins-scraper, jobicy-api-jobs-list2-scraper, jobicy-api-jobs-scraper, jobicy-remote-jobs-scraper, kaggle-datasets-scraper, lobsters-stories-scraper, mexc-exchange-info-scraper, mexc-ticker-24hr-scraper, mozilla-certificate-authorities-scraper, mullvad-relays-scraper, n8n-integrations-scraper, nager-date-availablecountries-scraper, nager-date-holidays-de-scraper, nager-date-holidays-gb-scraper, nager-date-longweekend-2026-us-scraper, nager-date-nextpublicholidays-us-scraper, nager-date-nextpublicholidaysworldwide-scraper, nasa-donki-cme-scraper, nasa-donki-flr-scraper, nasa-neo-feed-scraper, ncsc-uk-advisories-scraper, nhl-standings-scraper, nhl-teams-scraper, nominatim-search-scraper, notion-templates-scraper, nuget-search-scraper, okx-tickers-public-scraper, packagist-packages-scraper, packagist-scraper, peeringdb-networks-scraper, stubhub-scraper, wikidata-entities-scraper. $0.001423 to $0.013140 per request; 0 free calls/month. Call get_apihub_endpoint for the endpoint input schema and example body, then pass endpoint and input here. Send your APIHub API key from https://apihub.io/ as Authorization: Bearer ahk_... on tools/call.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "endpoint": {
+      "type": "string",
+      "enum": [
+       "7timer-astro-scraper",
+       "7timer-civil-api-scraper",
+       "7timer-civil-scraper",
+       "ansible-galaxy-search-scraper",
+       "apis-guru-scraper",
+       "arbeitnow-api-jobs-list2-scraper",
+       "arbeitnow-job-board-scraper",
+       "archlinux-packages-scraper",
+       "artifacthub-packages-scraper",
+       "bioconductor-packages-scraper",
+       "biotools-registry-scraper",
+       "bitfinex-tickers-scraper",
+       "bitstamp-pairs-scraper",
+       "carbon-intensity-genmix-scraper",
+       "cisa-cyber-advisories-scraper",
+       "cran-packages-scraper",
+       "datacite-dois-scraper",
+       "doaj-journals-scraper",
+       "domain-intelligence-scraper",
+       "facebook-marketplace-scraper",
+       "feodo-malware-ips-scraper",
+       "first-epss-scores-scraper",
+       "forex-exchange-intelligence",
+       "frankfurter-latest-scraper",
+       "futuretools-ai-tools-scraper",
+       "gateio-tickers-scraper",
+       "gemini-pricefeed-scraper",
+       "gemini-symbols-list-scraper",
+       "homebrew-casks-list2-scraper",
+       "homebrew-casks-scraper",
+       "homebrew-formulae-api-scraper",
+       "hp-api-characters-scraper",
+       "hp-api-houses-scraper",
+       "hp-api-staff-scraper",
+       "hp-api-students-scraper",
+       "htx-symbols-scraper",
+       "huggingface-datasets-scraper",
+       "huggingface-spaces-scraper",
+       "iana-service-names-scraper",
+       "icanhazdadjoke-search-scraper",
+       "inaturalist-observations-scraper",
+       "inaturalist-places-scraper",
+       "inaturalist-places-search-scraper",
+       "ipwho-is-lookup-scraper",
+       "japan-data-go-scraper",
+       "jetbrains-plugins-scraper",
+       "jobicy-api-jobs-list2-scraper",
+       "jobicy-api-jobs-scraper",
+       "jobicy-remote-jobs-scraper",
+       "kaggle-datasets-scraper",
+       "lobsters-stories-scraper",
+       "mexc-exchange-info-scraper",
+       "mexc-ticker-24hr-scraper",
+       "mozilla-certificate-authorities-scraper",
+       "mullvad-relays-scraper",
+       "n8n-integrations-scraper",
+       "nager-date-availablecountries-scraper",
+       "nager-date-holidays-de-scraper",
+       "nager-date-holidays-gb-scraper",
+       "nager-date-longweekend-2026-us-scraper",
+       "nager-date-nextpublicholidays-us-scraper",
+       "nager-date-nextpublicholidaysworldwide-scraper",
+       "nasa-donki-cme-scraper",
+       "nasa-donki-flr-scraper",
+       "nasa-neo-feed-scraper",
+       "ncsc-uk-advisories-scraper",
+       "nhl-standings-scraper",
+       "nhl-teams-scraper",
+       "nominatim-search-scraper",
+       "notion-templates-scraper",
+       "nuget-search-scraper",
+       "okx-tickers-public-scraper",
+       "packagist-packages-scraper",
+       "packagist-scraper",
+       "peeringdb-networks-scraper",
+       "stubhub-scraper",
+       "wikidata-entities-scraper"
+      ],
+      "description": "APIHub endpoint actor slug: 7timer-astro-scraper, 7timer-civil-api-scraper, 7timer-civil-scraper, ansible-galaxy-search-scraper, apis-guru-scraper, arbeitnow-api-jobs-list2-scraper, arbeitnow-job-board-scraper, archlinux-packages-scraper, artifacthub-packages-scraper, bioconductor-packages-scraper, biotools-registry-scraper, bitfinex-tickers-scraper, bitstamp-pairs-scraper, carbon-intensity-genmix-scraper, cisa-cyber-advisories-scraper, cran-packages-scraper, datacite-dois-scraper, doaj-journals-scraper, domain-intelligence-scraper, facebook-marketplace-scraper, feodo-malware-ips-scraper, first-epss-scores-scraper, forex-exchange-intelligence, frankfurter-latest-scraper, futuretools-ai-tools-scraper, gateio-tickers-scraper, gemini-pricefeed-scraper, gemini-symbols-list-scraper, homebrew-casks-list2-scraper, homebrew-casks-scraper, homebrew-formulae-api-scraper, hp-api-characters-scraper, hp-api-houses-scraper, hp-api-staff-scraper, hp-api-students-scraper, htx-symbols-scraper, huggingface-datasets-scraper, huggingface-spaces-scraper, iana-service-names-scraper, icanhazdadjoke-search-scraper, inaturalist-observations-scraper, inaturalist-places-scraper, inaturalist-places-search-scraper, ipwho-is-lookup-scraper, japan-data-go-scraper, jetbrains-plugins-scraper, jobicy-api-jobs-list2-scraper, jobicy-api-jobs-scraper, jobicy-remote-jobs-scraper, kaggle-datasets-scraper, lobsters-stories-scraper, mexc-exchange-info-scraper, mexc-ticker-24hr-scraper, mozilla-certificate-authorities-scraper, mullvad-relays-scraper, n8n-integrations-scraper, nager-date-availablecountries-scraper, nager-date-holidays-de-scraper, nager-date-holidays-gb-scraper, nager-date-longweekend-2026-us-scraper, nager-date-nextpublicholidays-us-scraper, nager-date-nextpublicholidaysworldwide-scraper, nasa-donki-cme-scraper, nasa-donki-flr-scraper, nasa-neo-feed-scraper, ncsc-uk-advisories-scraper, nhl-standings-scraper, nhl-teams-scraper, nominatim-search-scraper, notion-templates-scraper, nuget-search-scraper, okx-tickers-public-scraper, packagist-packages-scraper, packagist-scraper, peeringdb-networks-scraper, stubhub-scraper, wikidata-entities-scraper."
+     },
+     "input": {
+      "type": "object",
+      "description": "JSON request body for the endpoint. Call get_apihub_endpoint for its input schema and example body; {} runs the endpoint defaults."
+     }
+    },
+    "required": [
+     "endpoint"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "openWorldHint": true
+   }
+  },
+  {
+   "name": "apihub_jobs_data_boards_ats",
+   "title": "Jobs Data API: The Muse, Remote Boards, ATS and Career Sites",
+   "description": "One job listings API over 37 active sources: job boards (Indeed, LinkedIn, StepStone, Welcome to the Jungle, APEC, EURES, InfoJobs, Cutshort, Foundit, NoFluffJobs, Himalayas, Jobicy, CryptoJobsList, BuiltIn, Wellfound, YC, We Work Remotely, Working Nomads... 37 endpoints: apec-jobs-scraper, ats-jobs-aggregator, breezyhr-jobs-scraper, builtin-jobs-scraper, comeet-jobs-scraper, cryptojobslist-scraper, cutshort-jobs-scraper, eures-jobs-scraper, foundit-jobs-scraper, france-travail-jobs-scraper, greenhouse-jobs-scraper, himalayas-jobs-scraper, hiring-cafe-scraper, icims-jobs-scraper, indeed-jobs-scraper, infojobs-jobs-scraper, jazzhr-jobs-scraper, jobicy-remote-jobs-intelligence, jobvite-jobs-scraper, kleinanzeigen-jobs-scraper, linkedin-jobs-scraper, nofluffjobs-scraper, personio-jobs-scraper, pinpoint-jobs-scraper, relocate-me-jobs-scraper, remote-jobs-aggregator, remoteok-jobs-scraper, stepstone-scraper, teamtailor-jobs-scraper, themuse-jobs-scraper, totaljobs-scraper, welcome-to-the-jungle-jobs-scraper, wellfound-jobs-scraper, weworkremotely-jobs-scraper, workday-jobs-scraper, workingnomads-jobs-scraper, yc-jobs-scraper. $0.002312 to $0.027000 per request; 0 free calls/month. Call get_apihub_endpoint for the endpoint input schema and example body, then pass endpoint and input here. Send your APIHub API key from https://apihub.io/ as Authorization: Bearer ahk_... on tools/call.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "endpoint": {
+      "type": "string",
+      "enum": [
+       "apec-jobs-scraper",
+       "ats-jobs-aggregator",
+       "breezyhr-jobs-scraper",
+       "builtin-jobs-scraper",
+       "comeet-jobs-scraper",
+       "cryptojobslist-scraper",
+       "cutshort-jobs-scraper",
+       "eures-jobs-scraper",
+       "foundit-jobs-scraper",
+       "france-travail-jobs-scraper",
+       "greenhouse-jobs-scraper",
+       "himalayas-jobs-scraper",
+       "hiring-cafe-scraper",
+       "icims-jobs-scraper",
+       "indeed-jobs-scraper",
+       "infojobs-jobs-scraper",
+       "jazzhr-jobs-scraper",
+       "jobicy-remote-jobs-intelligence",
+       "jobvite-jobs-scraper",
+       "kleinanzeigen-jobs-scraper",
+       "linkedin-jobs-scraper",
+       "nofluffjobs-scraper",
+       "personio-jobs-scraper",
+       "pinpoint-jobs-scraper",
+       "relocate-me-jobs-scraper",
+       "remote-jobs-aggregator",
+       "remoteok-jobs-scraper",
+       "stepstone-scraper",
+       "teamtailor-jobs-scraper",
+       "themuse-jobs-scraper",
+       "totaljobs-scraper",
+       "welcome-to-the-jungle-jobs-scraper",
+       "wellfound-jobs-scraper",
+       "weworkremotely-jobs-scraper",
+       "workday-jobs-scraper",
+       "workingnomads-jobs-scraper",
+       "yc-jobs-scraper"
+      ],
+      "description": "APIHub endpoint actor slug: apec-jobs-scraper, ats-jobs-aggregator, breezyhr-jobs-scraper, builtin-jobs-scraper, comeet-jobs-scraper, cryptojobslist-scraper, cutshort-jobs-scraper, eures-jobs-scraper, foundit-jobs-scraper, france-travail-jobs-scraper, greenhouse-jobs-scraper, himalayas-jobs-scraper, hiring-cafe-scraper, icims-jobs-scraper, indeed-jobs-scraper, infojobs-jobs-scraper, jazzhr-jobs-scraper, jobicy-remote-jobs-intelligence, jobvite-jobs-scraper, kleinanzeigen-jobs-scraper, linkedin-jobs-scraper, nofluffjobs-scraper, personio-jobs-scraper, pinpoint-jobs-scraper, relocate-me-jobs-scraper, remote-jobs-aggregator, remoteok-jobs-scraper, stepstone-scraper, teamtailor-jobs-scraper, themuse-jobs-scraper, totaljobs-scraper, welcome-to-the-jungle-jobs-scraper, wellfound-jobs-scraper, weworkremotely-jobs-scraper, workday-jobs-scraper, workingnomads-jobs-scraper, yc-jobs-scraper."
+     },
+     "input": {
+      "type": "object",
+      "description": "JSON request body for the endpoint. Call get_apihub_endpoint for its input schema and example body; {} runs the endpoint defaults."
+     }
+    },
+    "required": [
+     "endpoint"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "openWorldHint": true
+   }
+  },
+  {
+   "name": "apihub_open_data_research_sports",
+   "title": "Open Data & Science API: WHO Health, V&A Museum, Sleeper NFL, RxNav, USGS, Weath",
+   "description": "Open data API, open science API and biology API for 38 public data sources: RNAcentral RNA sequences, BLS labor statistics, Eurostat, EBI proteins, ENA sequencing runs, Ensembl species, InterPro protein families, KEGG genes, ITIS taxonomy, Cleveland Art... 38 endpoints: bls-labor-statistics-scraper, celestrak-gp-scraper, cleveland-art-museum-scraper, datacite-doi-scraper, ebi-proteins-scraper, ena-sequencing-runs-scraper, ensembl-species-scraper, espn-scoreboards-scraper, eurostat-data-scraper, fantasy-premier-league-scraper, fbi-wanted-intelligence, football-data-competitions-scraper, geoboundaries-regions-scraper, interpro-protein-families-scraper, iss-now-position-scraper, itis-taxonomy-scraper, kegg-genes-scraper, launch-library-upcoming-scraper, library-of-congress-scraper, met-no-locationforecast-scraper, metno-oceanforecast-scraper, mia-artworks-scraper, mlb-games-scraper, monarch-disease-ontology-scraper, nhl-scores-scraper, open-targets-disease-scraper, rnacentral-sequences-scraper, rxnav-drugs-scraper, sleeper-nfl-trending-scraper, tle-satellite-catalog-scraper, uk-carbon-intensity-scraper, uk-police-crime-scraper, usgs-volcano-notices-scraper, usgs-water-data-scraper, vam-museum-scraper, wger-exercises-scraper, who-health-indicators-scraper, wttr-in-london-scraper. $0.001956 to $0.018000 per request; 0 free calls/month. Call get_apihub_endpoint for the endpoint input schema and example body, then pass endpoint and input here. Send your APIHub API key from https://apihub.io/ as Authorization: Bearer ahk_... on tools/call.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "endpoint": {
+      "type": "string",
+      "enum": [
+       "bls-labor-statistics-scraper",
+       "celestrak-gp-scraper",
+       "cleveland-art-museum-scraper",
+       "datacite-doi-scraper",
+       "ebi-proteins-scraper",
+       "ena-sequencing-runs-scraper",
+       "ensembl-species-scraper",
+       "espn-scoreboards-scraper",
+       "eurostat-data-scraper",
+       "fantasy-premier-league-scraper",
+       "fbi-wanted-intelligence",
+       "football-data-competitions-scraper",
+       "geoboundaries-regions-scraper",
+       "interpro-protein-families-scraper",
+       "iss-now-position-scraper",
+       "itis-taxonomy-scraper",
+       "kegg-genes-scraper",
+       "launch-library-upcoming-scraper",
+       "library-of-congress-scraper",
+       "met-no-locationforecast-scraper",
+       "metno-oceanforecast-scraper",
+       "mia-artworks-scraper",
+       "mlb-games-scraper",
+       "monarch-disease-ontology-scraper",
+       "nhl-scores-scraper",
+       "open-targets-disease-scraper",
+       "rnacentral-sequences-scraper",
+       "rxnav-drugs-scraper",
+       "sleeper-nfl-trending-scraper",
+       "tle-satellite-catalog-scraper",
+       "uk-carbon-intensity-scraper",
+       "uk-police-crime-scraper",
+       "usgs-volcano-notices-scraper",
+       "usgs-water-data-scraper",
+       "vam-museum-scraper",
+       "wger-exercises-scraper",
+       "who-health-indicators-scraper",
+       "wttr-in-london-scraper"
+      ],
+      "description": "APIHub endpoint actor slug: bls-labor-statistics-scraper, celestrak-gp-scraper, cleveland-art-museum-scraper, datacite-doi-scraper, ebi-proteins-scraper, ena-sequencing-runs-scraper, ensembl-species-scraper, espn-scoreboards-scraper, eurostat-data-scraper, fantasy-premier-league-scraper, fbi-wanted-intelligence, football-data-competitions-scraper, geoboundaries-regions-scraper, interpro-protein-families-scraper, iss-now-position-scraper, itis-taxonomy-scraper, kegg-genes-scraper, launch-library-upcoming-scraper, library-of-congress-scraper, met-no-locationforecast-scraper, metno-oceanforecast-scraper, mia-artworks-scraper, mlb-games-scraper, monarch-disease-ontology-scraper, nhl-scores-scraper, open-targets-disease-scraper, rnacentral-sequences-scraper, rxnav-drugs-scraper, sleeper-nfl-trending-scraper, tle-satellite-catalog-scraper, uk-carbon-intensity-scraper, uk-police-crime-scraper, usgs-volcano-notices-scraper, usgs-water-data-scraper, vam-museum-scraper, wger-exercises-scraper, who-health-indicators-scraper, wttr-in-london-scraper."
+     },
+     "input": {
+      "type": "object",
+      "description": "JSON request body for the endpoint. Call get_apihub_endpoint for its input schema and example body; {} runs the endpoint defaults."
+     }
+    },
+    "required": [
+     "endpoint"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "openWorldHint": true
+   }
+  },
+  {
+   "name": "apihub_real_estate_listings_data",
+   "title": "Real Estate Listings API: Zillow, Zumper, Rightmove, Idealista & More",
+   "description": "Real estate API and rental API with live real estate listings as JSON from 34 portals across the US, Canada, UK, Europe, Argentina, Singapore, Malaysia and UAE: Zillow (search, rentals, property details), Zumper (Zumper API and Zumper scraper API for rental... 35 endpoints: airbnb-search-scraper, apartments-com-rent-monitor, boligsiden-scraper, craigslist-real-estate-scraper, daft-scraper, fotocasa-scraper, hemnet-scraper, hotpads-rental-scraper, idealista-price-monitor, idealista-scraper, immobilienscout24-scraper, immowelt-scraper, imovirtual-scraper, kijiji-scraper, kleinanzeigen-api, otodom-scraper, padmapper-rental-scraper, pararius-scraper, propertyfinder-scraper, propertyguru-listings-scraper, realtor-com-scraper, redfin-rental-scraper, redfin-scraper, rent-cut-verifier, rentcafe-apartments-scraper, rightmove-api, rightmove-scraper, seloger-scraper, trulia-scraper, zillow-detail-scraper, zillow-rentals-scraper, zillow-scraper, zonaprop-scraper, zoopla-scraper, zumper-rental-scraper. $0.000900 to $0.025978 per request; 20 free calls/month. Call get_apihub_endpoint for the endpoint input schema and example body, then pass endpoint and input here. Send your APIHub API key from https://apihub.io/ as Authorization: Bearer ahk_... on tools/call.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "endpoint": {
+      "type": "string",
+      "enum": [
+       "airbnb-search-scraper",
+       "apartments-com-rent-monitor",
+       "boligsiden-scraper",
+       "craigslist-real-estate-scraper",
+       "daft-scraper",
+       "fotocasa-scraper",
+       "hemnet-scraper",
+       "hotpads-rental-scraper",
+       "idealista-price-monitor",
+       "idealista-scraper",
+       "immobilienscout24-scraper",
+       "immowelt-scraper",
+       "imovirtual-scraper",
+       "kijiji-scraper",
+       "kleinanzeigen-api",
+       "otodom-scraper",
+       "padmapper-rental-scraper",
+       "pararius-scraper",
+       "propertyfinder-scraper",
+       "propertyguru-listings-scraper",
+       "realtor-com-scraper",
+       "redfin-rental-scraper",
+       "redfin-scraper",
+       "rent-cut-verifier",
+       "rentcafe-apartments-scraper",
+       "rightmove-api",
+       "rightmove-scraper",
+       "seloger-scraper",
+       "trulia-scraper",
+       "zillow-detail-scraper",
+       "zillow-rentals-scraper",
+       "zillow-scraper",
+       "zonaprop-scraper",
+       "zoopla-scraper",
+       "zumper-rental-scraper"
+      ],
+      "description": "APIHub endpoint actor slug: airbnb-search-scraper, apartments-com-rent-monitor, boligsiden-scraper, craigslist-real-estate-scraper, daft-scraper, fotocasa-scraper, hemnet-scraper, hotpads-rental-scraper, idealista-price-monitor, idealista-scraper, immobilienscout24-scraper, immowelt-scraper, imovirtual-scraper, kijiji-scraper, kleinanzeigen-api, otodom-scraper, padmapper-rental-scraper, pararius-scraper, propertyfinder-scraper, propertyguru-listings-scraper, realtor-com-scraper, redfin-rental-scraper, redfin-scraper, rent-cut-verifier, rentcafe-apartments-scraper, rightmove-api, rightmove-scraper, seloger-scraper, trulia-scraper, zillow-detail-scraper, zillow-rentals-scraper, zillow-scraper, zonaprop-scraper, zoopla-scraper, zumper-rental-scraper."
+     },
+     "input": {
+      "type": "object",
+      "description": "JSON request body for the endpoint. Call get_apihub_endpoint for its input schema and example body; {} runs the endpoint defaults."
+     }
+    },
+    "required": [
+     "endpoint"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "openWorldHint": true
+   }
+  },
+  {
+   "name": "apihub_reddit_posts_comments_archive",
+   "title": "Reddit Archive & Data API: Historical Reddit Posts, Comments, Search",
+   "description": "Reddit API, Reddit scraper API, Reddit search API, Reddit data API & Reddit lead finder (buying intent): Pushshift alternative & Reddit archive API for Reddit posts, Reddit comments, listings & search by UTC date (r/Python from 2008-01-25), JSON, no login. 6 endpoints: reddit-archive-scraper, reddit-buying-intent-radar, reddit-comments-scraper, reddit-scraper, reddit-search-scraper, subreddit-posts-scraper. $0.005000 to $0.222223 per request; 20 free calls/month. Call get_apihub_endpoint for the endpoint input schema and example body, then pass endpoint and input here. Send your APIHub API key from https://apihub.io/ as Authorization: Bearer ahk_... on tools/call.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "endpoint": {
+      "type": "string",
+      "enum": [
+       "reddit-archive-scraper",
+       "reddit-buying-intent-radar",
+       "reddit-comments-scraper",
+       "reddit-scraper",
+       "reddit-search-scraper",
+       "subreddit-posts-scraper"
+      ],
+      "description": "APIHub endpoint actor slug: reddit-archive-scraper, reddit-buying-intent-radar, reddit-comments-scraper, reddit-scraper, reddit-search-scraper, subreddit-posts-scraper."
+     },
+     "input": {
+      "type": "object",
+      "description": "JSON request body for the endpoint. Call get_apihub_endpoint for its input schema and example body; {} runs the endpoint defaults."
+     }
+    },
+    "required": [
+     "endpoint"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "openWorldHint": true
+   }
+  },
+  {
+   "name": "apihub_reviews_travel_transit_data",
+   "title": "Reviews, Flights and Transit Data",
+   "description": "Tripadvisor reviews of hotels, restaurants, attractions and airlines, plus App Store reviews, Google Play reviews, Booking.com reviews and Douban ratings, Ryanair, Wizz Air and Google Flights fares, METAR aviation weather, FAA airport status, EMSC... 19 endpoints: appstore-reviews-scraper, aviation-weather-metar-scraper, booking-reviews-scraper, citybikes-live-stations-scraper, cta-transit-alerts-scraper, douban-scraper, emsc-earthquakes-scraper, faa-airport-status-scraper, gbfs-bike-sharing-scraper, google-flights-scraper, google-play-reviews-scraper, mbta-live-arrivals-scraper, ourairports-airports-scraper, ryanair-flights-scraper, sunrise-sunset-times-scraper, swiss-transport-scraper, tfl-service-status-scraper, tripadvisor-reviews-scraper, wizzair-flight-scraper. $0.000900 to $0.004489 per request; 20 free calls/month. Call get_apihub_endpoint for the endpoint input schema and example body, then pass endpoint and input here. Send your APIHub API key from https://apihub.io/ as Authorization: Bearer ahk_... on tools/call.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "endpoint": {
+      "type": "string",
+      "enum": [
+       "appstore-reviews-scraper",
+       "aviation-weather-metar-scraper",
+       "booking-reviews-scraper",
+       "citybikes-live-stations-scraper",
+       "cta-transit-alerts-scraper",
+       "douban-scraper",
+       "emsc-earthquakes-scraper",
+       "faa-airport-status-scraper",
+       "gbfs-bike-sharing-scraper",
+       "google-flights-scraper",
+       "google-play-reviews-scraper",
+       "mbta-live-arrivals-scraper",
+       "ourairports-airports-scraper",
+       "ryanair-flights-scraper",
+       "sunrise-sunset-times-scraper",
+       "swiss-transport-scraper",
+       "tfl-service-status-scraper",
+       "tripadvisor-reviews-scraper",
+       "wizzair-flight-scraper"
+      ],
+      "description": "APIHub endpoint actor slug: appstore-reviews-scraper, aviation-weather-metar-scraper, booking-reviews-scraper, citybikes-live-stations-scraper, cta-transit-alerts-scraper, douban-scraper, emsc-earthquakes-scraper, faa-airport-status-scraper, gbfs-bike-sharing-scraper, google-flights-scraper, google-play-reviews-scraper, mbta-live-arrivals-scraper, ourairports-airports-scraper, ryanair-flights-scraper, sunrise-sunset-times-scraper, swiss-transport-scraper, tfl-service-status-scraper, tripadvisor-reviews-scraper, wizzair-flight-scraper."
+     },
+     "input": {
+      "type": "object",
+      "description": "JSON request body for the endpoint. Call get_apihub_endpoint for its input schema and example body; {} runs the endpoint defaults."
+     }
+    },
+    "required": [
+     "endpoint"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "openWorldHint": true
+   }
+  },
+  {
+   "name": "apihub_search_trends_keywords_seo_data",
+   "title": "Search, Trends, Keywords & SEO Data API: Google Images, Trends, Pinterest, Shopi",
+   "description": "JSON API for Google Images search, Google Trends interest and trending topics, Google and Pinterest keyword autocomplete suggestions, DNS records lookup, and Subresource Integrity (SRI) script security checks. 6 endpoints: dns-records-checker, google-images-scraper, google-keyword-suggestions-scraper, google-trends-rss-scraper, pinterest-keyword-suggestions-scraper, sri-integrity-checker. $0.002134 to $0.004500 per request; 20 free calls/month. Call get_apihub_endpoint for the endpoint input schema and example body, then pass endpoint and input here. Send your APIHub API key from https://apihub.io/ as Authorization: Bearer ahk_... on tools/call.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "endpoint": {
+      "type": "string",
+      "enum": [
+       "dns-records-checker",
+       "google-images-scraper",
+       "google-keyword-suggestions-scraper",
+       "google-trends-rss-scraper",
+       "pinterest-keyword-suggestions-scraper",
+       "sri-integrity-checker"
+      ],
+      "description": "APIHub endpoint actor slug: dns-records-checker, google-images-scraper, google-keyword-suggestions-scraper, google-trends-rss-scraper, pinterest-keyword-suggestions-scraper, sri-integrity-checker."
+     },
+     "input": {
+      "type": "object",
+      "description": "JSON request body for the endpoint. Call get_apihub_endpoint for its input schema and example body; {} runs the endpoint defaults."
+     }
+    },
+    "required": [
+     "endpoint"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "openWorldHint": true
+   }
+  },
+  {
+   "name": "apihub_shopping_classifieds_game_catalog_data",
+   "title": "Shopping, Classifieds, Trading Cards & App Directory Data API: 30 Sources",
+   "description": "Pay-per-call shopping data API, product price API, classifieds data API, Magic card API and trading card catalog API with 30 POST endpoints returning synchronous JSON rows with no login or upstream API key, paid per request through APIHub credits or x402... 30 endpoints: adobe-stock-scraper, amazon-product-scraper, appsumo-software-scraper, asos-scraper, bestbuy-scraper, cheapshark-game-deals-scraper, dnd5e-spells-scraper, empireflippers-scraper, fdroid-apps-scraper, freetogame-catalog-scraper, gog-games-scraper, kitsu-anime-scraper, kleinanzeigen-autos-scraper, marktplaats-scraper, olx-scraper, path-of-exile-leagues-scraper, pokeapi-pokemon-scraper, pokemontcg-cards-scraper, scryfall-cards-scraper, shopify-store-scraper, squarespace-extensions-scraper, tiktok-shop-scraper, trustmate-reviews-scraper, vinted-scraper, walmart-scraper, webflow-apps-scraper, webflow-templates-scraper, wix-app-market-scraper, ygoprodeck-cards-scraper, yugioh-cards-scraper. $0.000900 to $0.027000 per request; 0 free calls/month. Call get_apihub_endpoint for the endpoint input schema and example body, then pass endpoint and input here. Send your APIHub API key from https://apihub.io/ as Authorization: Bearer ahk_... on tools/call.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "endpoint": {
+      "type": "string",
+      "enum": [
+       "adobe-stock-scraper",
+       "amazon-product-scraper",
+       "appsumo-software-scraper",
+       "asos-scraper",
+       "bestbuy-scraper",
+       "cheapshark-game-deals-scraper",
+       "dnd5e-spells-scraper",
+       "empireflippers-scraper",
+       "fdroid-apps-scraper",
+       "freetogame-catalog-scraper",
+       "gog-games-scraper",
+       "kitsu-anime-scraper",
+       "kleinanzeigen-autos-scraper",
+       "marktplaats-scraper",
+       "olx-scraper",
+       "path-of-exile-leagues-scraper",
+       "pokeapi-pokemon-scraper",
+       "pokemontcg-cards-scraper",
+       "scryfall-cards-scraper",
+       "shopify-store-scraper",
+       "squarespace-extensions-scraper",
+       "tiktok-shop-scraper",
+       "trustmate-reviews-scraper",
+       "vinted-scraper",
+       "walmart-scraper",
+       "webflow-apps-scraper",
+       "webflow-templates-scraper",
+       "wix-app-market-scraper",
+       "ygoprodeck-cards-scraper",
+       "yugioh-cards-scraper"
+      ],
+      "description": "APIHub endpoint actor slug: adobe-stock-scraper, amazon-product-scraper, appsumo-software-scraper, asos-scraper, bestbuy-scraper, cheapshark-game-deals-scraper, dnd5e-spells-scraper, empireflippers-scraper, fdroid-apps-scraper, freetogame-catalog-scraper, gog-games-scraper, kitsu-anime-scraper, kleinanzeigen-autos-scraper, marktplaats-scraper, olx-scraper, path-of-exile-leagues-scraper, pokeapi-pokemon-scraper, pokemontcg-cards-scraper, scryfall-cards-scraper, shopify-store-scraper, squarespace-extensions-scraper, tiktok-shop-scraper, trustmate-reviews-scraper, vinted-scraper, walmart-scraper, webflow-apps-scraper, webflow-templates-scraper, wix-app-market-scraper, ygoprodeck-cards-scraper, yugioh-cards-scraper."
+     },
+     "input": {
+      "type": "object",
+      "description": "JSON request body for the endpoint. Call get_apihub_endpoint for its input schema and example body; {} runs the endpoint defaults."
+     }
+    },
+    "required": [
+     "endpoint"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "openWorldHint": true
+   }
+  },
+  {
+   "name": "apihub_social_ads_web_tools_data",
+   "title": "Social, Ads and Web Tools Data API: Instagram, TikTok, Facebook, Threads, Douyin",
+   "description": "Facebook API and Facebook groups scraper API: public Facebook group posts and Facebook posts with text, author, date, reactions, comments, shares and media, no login. 43 endpoints: amazon-search-scraper, arbeitsagentur-jobs-scraper, art-museum-intelligence, businessesforsale-scraper, clip-campaign-tracker, doinggoodleeds-jobs-scraper, douyin-video-scraper, etsy-scraper, expired-domains-scraper, facebook-groups-scraper, facebook-posts-scraper, facebook-profile-scraper, favicon-extractor, flippa-scraper, fsbo-real-estate-scraper, furnished-finder-scraper, github-repository-intelligence, gleif-lei-scraper, habitaclia-scraper, instagram-comments-scraper, instagram-highlights-scraper, instagram-posts-scraper, instagram-profile-scraper, instagram-reel-transcript-scraper, instagram-video-downloader, magicbricks-scraper, schema-markup-extractor, snapchat-stories-scraper, threads-replies-scraper, threads-user-posts-scraper, tiktok-ad-library-scraper, tiktok-comments-scraper, tiktok-creative-center-scraper, tiktok-profile-scraper, tiktok-profile-videos-scraper, tiktok-scraper, tiktok-trending-videos-scraper, upwork-jobs-scraper, url-shortener-expander, vehicle-recalls-intelligence, webpage-text-extractor, website-status-checker, youtube-channel-intelligence. $0.001645 to $0.093738 per request; 20 free calls/month. Call get_apihub_endpoint for the endpoint input schema and example body, then pass endpoint and input here. Send your APIHub API key from https://apihub.io/ as Authorization: Bearer ahk_... on tools/call.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "endpoint": {
+      "type": "string",
+      "enum": [
+       "amazon-search-scraper",
+       "arbeitsagentur-jobs-scraper",
+       "art-museum-intelligence",
+       "businessesforsale-scraper",
+       "clip-campaign-tracker",
+       "doinggoodleeds-jobs-scraper",
+       "douyin-video-scraper",
+       "etsy-scraper",
+       "expired-domains-scraper",
+       "facebook-groups-scraper",
+       "facebook-posts-scraper",
+       "facebook-profile-scraper",
+       "favicon-extractor",
+       "flippa-scraper",
+       "fsbo-real-estate-scraper",
+       "furnished-finder-scraper",
+       "github-repository-intelligence",
+       "gleif-lei-scraper",
+       "habitaclia-scraper",
+       "instagram-comments-scraper",
+       "instagram-highlights-scraper",
+       "instagram-posts-scraper",
+       "instagram-profile-scraper",
+       "instagram-reel-transcript-scraper",
+       "instagram-video-downloader",
+       "magicbricks-scraper",
+       "schema-markup-extractor",
+       "snapchat-stories-scraper",
+       "threads-replies-scraper",
+       "threads-user-posts-scraper",
+       "tiktok-ad-library-scraper",
+       "tiktok-comments-scraper",
+       "tiktok-creative-center-scraper",
+       "tiktok-profile-scraper",
+       "tiktok-profile-videos-scraper",
+       "tiktok-scraper",
+       "tiktok-trending-videos-scraper",
+       "upwork-jobs-scraper",
+       "url-shortener-expander",
+       "vehicle-recalls-intelligence",
+       "webpage-text-extractor",
+       "website-status-checker",
+       "youtube-channel-intelligence"
+      ],
+      "description": "APIHub endpoint actor slug: amazon-search-scraper, arbeitsagentur-jobs-scraper, art-museum-intelligence, businessesforsale-scraper, clip-campaign-tracker, doinggoodleeds-jobs-scraper, douyin-video-scraper, etsy-scraper, expired-domains-scraper, facebook-groups-scraper, facebook-posts-scraper, facebook-profile-scraper, favicon-extractor, flippa-scraper, fsbo-real-estate-scraper, furnished-finder-scraper, github-repository-intelligence, gleif-lei-scraper, habitaclia-scraper, instagram-comments-scraper, instagram-highlights-scraper, instagram-posts-scraper, instagram-profile-scraper, instagram-reel-transcript-scraper, instagram-video-downloader, magicbricks-scraper, schema-markup-extractor, snapchat-stories-scraper, threads-replies-scraper, threads-user-posts-scraper, tiktok-ad-library-scraper, tiktok-comments-scraper, tiktok-creative-center-scraper, tiktok-profile-scraper, tiktok-profile-videos-scraper, tiktok-scraper, tiktok-trending-videos-scraper, upwork-jobs-scraper, url-shortener-expander, vehicle-recalls-intelligence, webpage-text-extractor, website-status-checker, youtube-channel-intelligence."
+     },
+     "input": {
+      "type": "object",
+      "description": "JSON request body for the endpoint. Call get_apihub_endpoint for its input schema and example body; {} runs the endpoint defaults."
+     }
+    },
+    "required": [
+     "endpoint"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "openWorldHint": true
+   }
+  },
+  {
+   "name": "apihub_social_music_creator_data",
+   "title": "Social, Creator & Culture Data API: Telegram, X, Pinterest, Snapchat, Bilibili, ",
+   "description": "Social, creator and cultural data API with 32 POST endpoints: X (Twitter) post scraper API by URL, X (Twitter) profile API, a Snapchat API for public profiles and Snapchat Spotlight videos, Pinterest profile API plus Pinterest search and boards, Socialblade... 32 endpoints: anilist-anime-scraper, artic-artworks-scraper, audius-trending-tracks-scraper, bilibili-scraper, chess-com-player-scraper, deezer-scraper, devto-articles-latest-list2-scraper, devto-articles-latest-scraper, devto-articles-top-scraper, devto-top-articles-scraper, disney-characters-api-scraper, europeana-search-scraper, goodreads-reviews-scraper, lichess-player-scraper, mangadex-titles-scraper, metmuseum-departments-scraper, nasa-image-library-scraper, peertube-videos-search-scraper-v2, pinterest-board-scraper, pinterest-profile-scraper, pinterest-search-scraper, potterdb-characters-list-scraper, snapchat-profile-scraper, snapchat-spotlight-scraper, socialblade-scraper, spaceflight-news-scraper, telegram-channel-scraper, tiktok-keyword-suggestions-scraper, truth-social-scraper, wikimedia-pageviews-scraper, x-post-scraper, x-profile-scraper. $0.000900 to $0.025650 per request; 0 free calls/month. Call get_apihub_endpoint for the endpoint input schema and example body, then pass endpoint and input here. Send your APIHub API key from https://apihub.io/ as Authorization: Bearer ahk_... on tools/call.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "endpoint": {
+      "type": "string",
+      "enum": [
+       "anilist-anime-scraper",
+       "artic-artworks-scraper",
+       "audius-trending-tracks-scraper",
+       "bilibili-scraper",
+       "chess-com-player-scraper",
+       "deezer-scraper",
+       "devto-articles-latest-list2-scraper",
+       "devto-articles-latest-scraper",
+       "devto-articles-top-scraper",
+       "devto-top-articles-scraper",
+       "disney-characters-api-scraper",
+       "europeana-search-scraper",
+       "goodreads-reviews-scraper",
+       "lichess-player-scraper",
+       "mangadex-titles-scraper",
+       "metmuseum-departments-scraper",
+       "nasa-image-library-scraper",
+       "peertube-videos-search-scraper-v2",
+       "pinterest-board-scraper",
+       "pinterest-profile-scraper",
+       "pinterest-search-scraper",
+       "potterdb-characters-list-scraper",
+       "snapchat-profile-scraper",
+       "snapchat-spotlight-scraper",
+       "socialblade-scraper",
+       "spaceflight-news-scraper",
+       "telegram-channel-scraper",
+       "tiktok-keyword-suggestions-scraper",
+       "truth-social-scraper",
+       "wikimedia-pageviews-scraper",
+       "x-post-scraper",
+       "x-profile-scraper"
+      ],
+      "description": "APIHub endpoint actor slug: anilist-anime-scraper, artic-artworks-scraper, audius-trending-tracks-scraper, bilibili-scraper, chess-com-player-scraper, deezer-scraper, devto-articles-latest-list2-scraper, devto-articles-latest-scraper, devto-articles-top-scraper, devto-top-articles-scraper, disney-characters-api-scraper, europeana-search-scraper, goodreads-reviews-scraper, lichess-player-scraper, mangadex-titles-scraper, metmuseum-departments-scraper, nasa-image-library-scraper, peertube-videos-search-scraper-v2, pinterest-board-scraper, pinterest-profile-scraper, pinterest-search-scraper, potterdb-characters-list-scraper, snapchat-profile-scraper, snapchat-spotlight-scraper, socialblade-scraper, spaceflight-news-scraper, telegram-channel-scraper, tiktok-keyword-suggestions-scraper, truth-social-scraper, wikimedia-pageviews-scraper, x-post-scraper, x-profile-scraper."
+     },
+     "input": {
+      "type": "object",
+      "description": "JSON request body for the endpoint. Call get_apihub_endpoint for its input schema and example body; {} runs the endpoint defaults."
+     }
+    },
+    "required": [
+     "endpoint"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "openWorldHint": true
+   }
+  },
+  {
+   "name": "apihub_stock_market_sec_filings_data",
+   "title": "Stock Market and SEC Filings Data API: Yahoo Finance quotes, fundamentals, EDGAR",
+   "description": "SEC EDGAR filing intelligence plus Yahoo Finance market data in one API: pick tickers or CIKs, filing types (10-K, 10-Q, 8-K, insider and proxy filings) and a UTC date window, and every filing comes back with a 0 to 100 importance score. 2 endpoints: sec-edgar-filings-intelligence, yahoo-finance-scraper. $0.005000 to $0.005023 per request; 20 free calls/month. Call get_apihub_endpoint for the endpoint input schema and example body, then pass endpoint and input here. Send your APIHub API key from https://apihub.io/ as Authorization: Bearer ahk_... on tools/call.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "endpoint": {
+      "type": "string",
+      "enum": [
+       "sec-edgar-filings-intelligence",
+       "yahoo-finance-scraper"
+      ],
+      "description": "APIHub endpoint actor slug: sec-edgar-filings-intelligence, yahoo-finance-scraper."
+     },
+     "input": {
+      "type": "object",
+      "description": "JSON request body for the endpoint. Call get_apihub_endpoint for its input schema and example body; {} runs the endpoint defaults."
+     }
+    },
+    "required": [
+     "endpoint"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "openWorldHint": true
+   }
+  }
+ ],
+ "examplePrompts": [
+  {
+   "prompt": "List the APIHub data services with their per-request prices.",
+   "tool": "list_apihub_services",
+   "arguments": {},
+   "free": true,
+   "authentication": "none"
+  },
+  {
+   "prompt": "Show the input schema and example body for the Reddit archive endpoint.",
+   "tool": "get_apihub_endpoint",
+   "arguments": {
+    "endpoint": "reddit-archive-scraper"
+   },
+   "free": true,
+   "authentication": "none"
+  },
+  {
+   "prompt": "Find five archived r/Python posts from January 2024, with comments.",
+   "tool": "apihub_reddit_posts_comments_archive",
+   "arguments": {
+    "endpoint": "reddit-archive-scraper",
+    "input": {
+     "subreddits": [
+      "Python"
+     ],
+     "afterDate": "2024-01-01",
+     "beforeDate": "2024-01-05",
+     "sortOrder": "newest",
+     "maxPosts": 5,
+     "includeComments": true,
+     "maxCommentsPerPost": 5
+    }
+   },
+   "requiresApiKey": true,
+   "pricePerRequestUsd": 0.006786,
+   "freeTierMonthlyLimit": 20
+  },
+  {
+   "prompt": "Find 10 Zumper rental listings in Austin, Texas.",
+   "tool": "apihub_real_estate_listings_data",
+   "arguments": {
+    "endpoint": "zumper-rental-scraper",
+    "input": {
+     "locations": [
+      "austin-tx"
+     ],
+     "maxListings": 10,
+     "includePhotos": false
+    }
+   },
+   "requiresApiKey": true,
+   "pricePerRequestUsd": 0.004089,
+   "freeTierMonthlyLimit": 20
+  },
+  {
+   "prompt": "Find dentist businesses in Austin, Texas from Google Maps.",
+   "tool": "apihub_business_leads_contacts_data",
+   "arguments": {
+    "endpoint": "google-maps-business-scraper",
+    "input": {
+     "query": "dentist",
+     "location": "Austin, TX",
+     "maxResults": 10
+    }
+   },
+   "requiresApiKey": true,
+   "pricePerRequestUsd": 0.004445,
+   "freeTierMonthlyLimit": 20
+  },
+  {
+   "prompt": "Detect the tech stack of stripe.com, vercel.com and shopify.com.",
+   "tool": "apihub_business_leads_contacts_data",
+   "arguments": {
+    "endpoint": "tech-stack-detector",
+    "input": {
+     "urls": [
+      "https://stripe.com",
+      "https://vercel.com",
+      "https://shopify.com"
+     ],
+     "maxUrls": 3,
+     "includeDns": true
+    }
+   },
+   "requiresApiKey": true,
+   "pricePerRequestUsd": 0.003245,
+   "freeTierMonthlyLimit": 20
+  },
+  {
+   "prompt": "Get Yahoo Finance quote, info and news for AAPL, MSFT and GOOGL.",
+   "tool": "apihub_stock_market_sec_filings_data",
+   "arguments": {
+    "endpoint": "yahoo-finance-scraper",
+    "input": {
+     "tickers": "AAPL, MSFT, GOOGL",
+     "dataTypes": [
+      "quote",
+      "info",
+      "news"
+     ]
+    }
+   },
+   "requiresApiKey": true,
+   "pricePerRequestUsd": 0.005023,
+   "freeTierMonthlyLimit": 20
+  },
+  {
+   "prompt": "List live cricket matches and recent results from Cricbuzz for India.",
+   "tool": "apihub_cricket_live_scores_scorecards_data",
+   "arguments": {
+    "endpoint": "cricbuzz-scraper",
+    "input": {
+     "lists": [
+      "live",
+      "recent"
+     ],
+     "seriesFilter": [
+      "india"
+     ],
+     "includeScorecard": false,
+     "maxItems": 10
+    }
+   },
+   "requiresApiKey": true,
+   "pricePerRequestUsd": 0.002756,
+   "freeTierMonthlyLimit": 20
+  }
+ ],
+ "freeSampleCall": {
+  "description": "Free keyless sample: get_apihub_endpoint returns the input schema, example body, price and proxy URL for reddit-archive-scraper.",
+  "endpoint": "https://listingrail.com/apihub/mcp",
+  "transport": "streamable-http",
+  "tool": "get_apihub_endpoint",
+  "arguments": {
+   "endpoint": "reddit-archive-scraper"
+  },
+  "authentication": "none",
+  "cost": "free",
+  "capturedAt": "2026-12-23T23:38:03Z",
+  "httpStatus": 200,
+  "request": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "method": "tools/call",
+   "params": {
+    "name": "get_apihub_endpoint",
+    "arguments": {
+     "endpoint": "reddit-archive-scraper"
+    }
+   }
+  },
+  "response": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "result": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"name\": \"apihub_reddit_archive_scraper\", \"title\": \"Historical Reddit archive API (Pushshift alternative): fetch archived Reddit pos\", \"service\": \"reddit-posts-comments-archive\", \"actor\": \"reddit-archive-scraper\", \"description\": \"Historical Reddit archive API (Pushshift alternative): fetch archived Reddit posts and comments by subreddits, authors, or postIds within an exact UTC date range (afterDate/beforeDate), with optional searchQuery, commentQuery, authorHistory, sortOrder (newest, oldest, top), minScore, and includeComments. Returns up to 10 posts per call (plus optional comments) as JSON. Post fields: type, id, title, selftext, author, subreddit, score, upvote_ratio, num_comments, created_utc, created_iso, permalink, url, domain, link_flair_text, is_self, is_video, over_18, locked, stickied, spoiler, total_awards_received. Comment fields: type, id, post_id, parent_id, depth, link_id, body, author, subreddit, score, created_utc, created_iso, permalink, is_submitter, total_awards_received. Takes up to 150s. Example body: {\\\"subreddits\\\":[\\\"Python\\\"],\\\"afterDate\\\":\\\"2024-01-01\\\",\\\"beforeDate\\\":\\\"2024-01-05\\\",\\\"sortOrder\\\":\\\"newest\\\",\\\"maxPosts\\\":5,\\\"includeComments\\\":true,\\\"maxCommentsPerPost\\\":5}\", \"inputSchema\": {\"type\": \"object\", \"properties\": {\"subreddits\": {\"type\": \"array\", \"description\": \"One or more subreddits to archive (without r/). Optional when postIds or authors is set. The public archives cannot search all of Reddit by keyword.\", \"default\": [\"FragranceClones\"], \"maxItems\": 50, \"items\": {\"type\": \"string\"}}, \"postIds\": {\"type\": \"array\", \"description\": \"Fetch these exact posts: ids like 1b9u2yn, t3_ ids or reddit.com/r/.../comments/<id>/ links. Turn on Include Comments to get the full thread with reply depth.\", \"maxItems\": 5000, \"items\": {\"type\": \"string\"}}, \"authors\": {\"type\": \"array\", \"description\": \"Reddit usernames (without u/) whose archived posts to fetch, across all subreddits. Date window, keyword and minimum score still apply.\", \"maxItems\": 50, \"items\": {\"type\": \"string\"}}, \"authorHistory\": {\"type\": \"boolean\", \"description\": \"Also return every archived comment of the listed authors, not only their posts.\", \"default\": false}, \"searchQuery\": {\"type\": \"string\", \"description\": \"Only return posts containing this keyword, inside the subreddits above.\", \"default\": \"\"}, \"commentQuery\": {\"type\": \"string\", \"description\": \"Search the text of archived comments instead of posts. Needs subreddits or authors (the archive refuses it across all of Reddit).\", \"default\": \"\"}, \"sortOrder\": {\"type\": \"string\", \"description\": \"Newest first (default), oldest first, or top by score: the highest-scored items of the newest 5,000 matches in your window (the archive has no score sort).\", \"enum\": [\"newest\", \"oldest\", \"top\"], \"default\": \"newest\"}, \"minScore\": {\"type\": \"integer\", \"description\": \"Only keep posts and comments with this Reddit score or higher. Leave blank to keep everything, including downvoted rows.\", \"minimum\": -1000000, \"maximum\": 1000000}, \"afterDate\": {\"type\": \"string\", \"description\": \"Only include items created on or after this UTC date: YYYY-MM-DD or a full timestamp like 2024-01-31T12:00:00Z. Leave empty for no lower bound.\", \"default\": \"\"}, \"beforeDate\": {\"type\": \"string\", \"description\": \"Only include items created before this UTC date: YYYY-MM-DD or a full timestamp. Leave empty to start from the most recent archived posts.\", \"default\": \"\"}, \"maxPosts\": {\"type\": \"integer\", \"description\": \"Maximum number of posts to return (across all subreddits). A request returns 10 rows at most.\", \"default\": 10, \"minimum\": 1, \"maximum\": 10}, \"includeComments\": {\"type\": \"boolean\", \"description\": \"Also scrape archived comments for each post (whole thread, each comment with a depth field: 0 = reply to the post).\", \"default\": false}, \"maxCommentsPerPost\": {\"type\": \"integer\", \"description\": \"Cap comments fetched per post (only used when Include Comments is on). Leave empty for all.\", \"minimum\": 1, \"maximum\": 10000}}}, \"exampleBody\": {\"subreddits\": [\"Python\"], \"afterDate\": \"2024-01-01\", \"beforeDate\": \"2024-01-05\", \"sortOrder\": \"newest\", \"maxPosts\": 5, \"includeComments\": true, \"maxCommentsPerPost\": 5}, \"pricePerRequestUsd\": 0.006786, \"method\": \"POST\", \"url\": \"https://proxy.apihub.io/reddit-posts-comments-archive/benthepythondev~reddit-archive-scraper/run-sync-get-dataset-items\", \"listing\": \"https://apihub.io/marketplace/reddit-posts-comments-archive\", \"callWith\": {\"tool\": \"apihub_reddit_posts_comments_archive\", \"arguments\": {\"endpoint\": \"reddit-archive-scraper\", \"input\": {\"subreddits\": [\"Python\"], \"afterDate\": \"2024-01-01\", \"beforeDate\": \"2024-01-05\", \"sortOrder\": \"newest\", \"maxPosts\": 5, \"includeComments\": true, \"maxCommentsPerPost\": 5}}}}"
+     }
+    ],
+    "isError": false,
+    "structuredContent": {
+     "name": "apihub_reddit_archive_scraper",
+     "title": "Historical Reddit archive API (Pushshift alternative): fetch archived Reddit pos",
+     "service": "reddit-posts-comments-archive",
+     "actor": "reddit-archive-scraper",
+     "description": "Historical Reddit archive API (Pushshift alternative): fetch archived Reddit posts and comments by subreddits, authors, or postIds within an exact UTC date range (afterDate/beforeDate), with optional searchQuery, commentQuery, authorHistory, sortOrder (newest, oldest, top), minScore, and includeComments. Returns up to 10 posts per call (plus optional comments) as JSON. Post fields: type, id, title, selftext, author, subreddit, score, upvote_ratio, num_comments, created_utc, created_iso, permalink, url, domain, link_flair_text, is_self, is_video, over_18, locked, stickied, spoiler, total_awards_received. Comment fields: type, id, post_id, parent_id, depth, link_id, body, author, subreddit, score, created_utc, created_iso, permalink, is_submitter, total_awards_received. Takes up to 150s. Example body: {\"subreddits\":[\"Python\"],\"afterDate\":\"2024-01-01\",\"beforeDate\":\"2024-01-05\",\"sortOrder\":\"newest\",\"maxPosts\":5,\"includeComments\":true,\"maxCommentsPerPost\":5}",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "subreddits": {
+        "type": "array",
+        "description": "One or more subreddits to archive (without r/). Optional when postIds or authors is set. The public archives cannot search all of Reddit by keyword.",
+        "default": [
+         "FragranceClones"
+        ],
+        "maxItems": 50,
+        "items": {
+         "type": "string"
+        }
+       },
+       "postIds": {
+        "type": "array",
+        "description": "Fetch these exact posts: ids like 1b9u2yn, t3_ ids or reddit.com/r/.../comments/<id>/ links. Turn on Include Comments to get the full thread with reply depth.",
+        "maxItems": 5000,
+        "items": {
+         "type": "string"
+        }
+       },
+       "authors": {
+        "type": "array",
+        "description": "Reddit usernames (without u/) whose archived posts to fetch, across all subreddits. Date window, keyword and minimum score still apply.",
+        "maxItems": 50,
+        "items": {
+         "type": "string"
+        }
+       },
+       "authorHistory": {
+        "type": "boolean",
+        "description": "Also return every archived comment of the listed authors, not only their posts.",
+        "default": false
+       },
+       "searchQuery": {
+        "type": "string",
+        "description": "Only return posts containing this keyword, inside the subreddits above.",
+        "default": ""
+       },
+       "commentQuery": {
+        "type": "string",
+        "description": "Search the text of archived comments instead of posts. Needs subreddits or authors (the archive refuses it across all of Reddit).",
+        "default": ""
+       },
+       "sortOrder": {
+        "type": "string",
+        "description": "Newest first (default), oldest first, or top by score: the highest-scored items of the newest 5,000 matches in your window (the archive has no score sort).",
+        "enum": [
+         "newest",
+         "oldest",
+         "top"
+        ],
+        "default": "newest"
+       },
+       "minScore": {
+        "type": "integer",
+        "description": "Only keep posts and comments with this Reddit score or higher. Leave blank to keep everything, including downvoted rows.",
+        "minimum": -1000000,
+        "maximum": 1000000
+       },
+       "afterDate": {
+        "type": "string",
+        "description": "Only include items created on or after this UTC date: YYYY-MM-DD or a full timestamp like 2024-01-31T12:00:00Z. Leave empty for no lower bound.",
+        "default": ""
+       },
+       "beforeDate": {
+        "type": "string",
+        "description": "Only include items created before this UTC date: YYYY-MM-DD or a full timestamp. Leave empty to start from the most recent archived posts.",
+        "default": ""
+       },
+       "maxPosts": {
+        "type": "integer",
+        "description": "Maximum number of posts to return (across all subreddits). A request returns 10 rows at most.",
+        "default": 10,
+        "minimum": 1,
+        "maximum": 10
+       },
+       "includeComments": {
+        "type": "boolean",
+        "description": "Also scrape archived comments for each post (whole thread, each comment with a depth field: 0 = reply to the post).",
+        "default": false
+       },
+       "maxCommentsPerPost": {
+        "type": "integer",
+        "description": "Cap comments fetched per post (only used when Include Comments is on). Leave empty for all.",
+        "minimum": 1,
+        "maximum": 10000
+       }
+      }
+     },
+     "exampleBody": {
+      "subreddits": [
+       "Python"
+      ],
+      "afterDate": "2024-01-01",
+      "beforeDate": "2024-01-05",
+      "sortOrder": "newest",
+      "maxPosts": 5,
+      "includeComments": true,
+      "maxCommentsPerPost": 5
+     },
+     "pricePerRequestUsd": 0.006786,
+     "method": "POST",
+     "url": "https://proxy.apihub.io/reddit-posts-comments-archive/benthepythondev~reddit-archive-scraper/run-sync-get-dataset-items",
+     "listing": "https://apihub.io/marketplace/reddit-posts-comments-archive",
+     "callWith": {
+      "tool": "apihub_reddit_posts_comments_archive",
+      "arguments": {
+       "endpoint": "reddit-archive-scraper",
+       "input": {
+        "subreddits": [
+         "Python"
+        ],
+        "afterDate": "2024-01-01",
+        "beforeDate": "2024-01-05",
+        "sortOrder": "newest",
+        "maxPosts": 5,
+        "includeComments": true,
+        "maxCommentsPerPost": 5
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "clientConfig": {
+  "remote": {
+   "mcpServers": {
+    "apihub": {
+     "type": "http",
+     "url": "https://listingrail.com/apihub/mcp",
+     "headers": {
+      "Authorization": "Bearer ahk_YOUR_APIHUB_KEY"
+     }
+    }
+   }
+  },
+  "local": {
+   "mcpServers": {
+    "apihub": {
+     "command": "python",
+     "args": [
+      "server.py"
+     ],
+     "env": {
+      "APIHUB_API_KEY": "ahk_YOUR_APIHUB_KEY"
+     }
+    }
+   }
+  }
+ },
+ "services": [
+  {
+   "slug": "ad-library-and-content-data",
+   "name": "Ad Library API: Facebook, Instagram, LinkedIn, Google Ads, ads.txt, Framer, Substack, Openverse",
+   "tool": "apihub_ad_library_and_content_data",
+   "endpointCount": 8,
+   "priceMinUsd": 0.001689,
+   "priceMaxUsd": 0.027,
+   "freeTierMonthlyLimit": 0,
+   "listingUrl": "https://apihub.io/marketplace/ad-library-and-content-data",
+   "openapiUrl": "https://apihub16.listingrail.com/openapi.json"
+  },
+  {
+   "slug": "business-leads-contacts-data",
+   "name": "Business Leads and Contact Data API: Google Maps, LinkedIn, Gelbe Seiten, Websites",
+   "tool": "apihub_business_leads_contacts_data",
+   "endpointCount": 19,
+   "priceMinUsd": 0.002223,
+   "priceMaxUsd": 0.03632,
+   "freeTierMonthlyLimit": 20,
+   "listingUrl": "https://apihub.io/marketplace/business-leads-contacts-data",
+   "openapiUrl": "https://apihub3.listingrail.com/openapi.json"
+  },
+  {
+   "slug": "business-software-macro-crypto-data",
+   "name": "Business, Software, Crypto & Open Data API: 40 Sources",
+   "tool": "apihub_business_software_macro_crypto_data",
+   "endpointCount": 40,
+   "priceMinUsd": 0.0009,
+   "priceMaxUsd": 0.027,
+   "freeTierMonthlyLimit": 0,
+   "listingUrl": "https://apihub.io/marketplace/business-software-macro-crypto-data",
+   "openapiUrl": "https://apihub12.listingrail.com/openapi.json"
+  },
+  {
+   "slug": "cars-vehicles-salvage-auction-data",
+   "name": "Cars, Used Vehicles & Salvage Auction Data API: Cars.com, AutoScout24, IAAI",
+   "tool": "apihub_cars_vehicles_salvage_auction_data",
+   "endpointCount": 3,
+   "priceMinUsd": 0.002969,
+   "priceMaxUsd": 0.008725,
+   "freeTierMonthlyLimit": 20,
+   "listingUrl": "https://apihub.io/marketplace/cars-vehicles-salvage-auction-data",
+   "openapiUrl": "https://apihub10.listingrail.com/openapi.json"
+  },
+  {
+   "slug": "cricket-live-scores-scorecards-data",
+   "name": "Sports Scores & Tennis Data API: Cricbuzz Cricket, Flashscore Live Scores, ATP & WTA",
+   "tool": "apihub_cricket_live_scores_scorecards_data",
+   "endpointCount": 3,
+   "priceMinUsd": 0.002712,
+   "priceMaxUsd": 0.006489,
+   "freeTierMonthlyLimit": 20,
+   "listingUrl": "https://apihub.io/marketplace/cricket-live-scores-scorecards-data",
+   "openapiUrl": "https://apihub15.listingrail.com/openapi.json"
+  },
+  {
+   "slug": "developer-tools-datasets-crypto-data",
+   "name": "Developer Tools, Public Data & Market API: RDAP, HuggingFace, NASA, NHL, Jobs",
+   "tool": "apihub_developer_tools_datasets_crypto_data",
+   "endpointCount": 77,
+   "priceMinUsd": 0.001423,
+   "priceMaxUsd": 0.01314,
+   "freeTierMonthlyLimit": 0,
+   "listingUrl": "https://apihub.io/marketplace/developer-tools-datasets-crypto-data",
+   "openapiUrl": "https://apihub13.listingrail.com/openapi.json"
+  },
+  {
+   "slug": "jobs-data-boards-ats",
+   "name": "Jobs Data API: The Muse, Remote Boards, ATS and Career Sites",
+   "tool": "apihub_jobs_data_boards_ats",
+   "endpointCount": 37,
+   "priceMinUsd": 0.002312,
+   "priceMaxUsd": 0.027,
+   "freeTierMonthlyLimit": 0,
+   "listingUrl": "https://apihub.io/marketplace/jobs-data-boards-ats",
+   "openapiUrl": "https://apihub4.listingrail.com/openapi.json"
+  },
+  {
+   "slug": "open-data-research-sports",
+   "name": "Open Data & Science API: WHO Health, V&A Museum, Sleeper NFL, RxNav, USGS, Weather, Sports",
+   "tool": "apihub_open_data_research_sports",
+   "endpointCount": 38,
+   "priceMinUsd": 0.001956,
+   "priceMaxUsd": 0.018,
+   "freeTierMonthlyLimit": 0,
+   "listingUrl": "https://apihub.io/marketplace/open-data-research-sports",
+   "openapiUrl": "https://apihub14.listingrail.com/openapi.json"
+  },
+  {
+   "slug": "real-estate-listings-data",
+   "name": "Real Estate Listings API: Zillow, Zumper, Rightmove, Idealista & More",
+   "tool": "apihub_real_estate_listings_data",
+   "endpointCount": 35,
+   "priceMinUsd": 0.0009,
+   "priceMaxUsd": 0.025978,
+   "freeTierMonthlyLimit": 20,
+   "listingUrl": "https://apihub.io/marketplace/real-estate-listings-data",
+   "openapiUrl": "https://apihub6.listingrail.com/openapi.json"
+  },
+  {
+   "slug": "reddit-posts-comments-archive",
+   "name": "Reddit Archive & Data API: Historical Reddit Posts, Comments, Search",
+   "tool": "apihub_reddit_posts_comments_archive",
+   "endpointCount": 6,
+   "priceMinUsd": 0.005,
+   "priceMaxUsd": 0.222223,
+   "freeTierMonthlyLimit": 20,
+   "listingUrl": "https://apihub.io/marketplace/reddit-posts-comments-archive",
+   "openapiUrl": "https://apihub.listingrail.com/openapi.json"
+  },
+  {
+   "slug": "reviews-travel-transit-data",
+   "name": "Reviews, Flights and Transit Data",
+   "tool": "apihub_reviews_travel_transit_data",
+   "endpointCount": 19,
+   "priceMinUsd": 0.0009,
+   "priceMaxUsd": 0.004489,
+   "freeTierMonthlyLimit": 20,
+   "listingUrl": "https://apihub.io/marketplace/reviews-travel-transit-data",
+   "openapiUrl": "https://apihub9.listingrail.com/openapi.json"
+  },
+  {
+   "slug": "search-trends-keywords-seo-data",
+   "name": "Search, Trends, Keywords & SEO Data API: Google Images, Trends, Pinterest, Shopify, DNS",
+   "tool": "apihub_search_trends_keywords_seo_data",
+   "endpointCount": 6,
+   "priceMinUsd": 0.002134,
+   "priceMaxUsd": 0.0045,
+   "freeTierMonthlyLimit": 20,
+   "listingUrl": "https://apihub.io/marketplace/search-trends-keywords-seo-data",
+   "openapiUrl": "https://apihub11.listingrail.com/openapi.json"
+  },
+  {
+   "slug": "shopping-classifieds-game-catalog-data",
+   "name": "Shopping, Classifieds, Trading Cards & App Directory Data API: 30 Sources",
+   "tool": "apihub_shopping_classifieds_game_catalog_data",
+   "endpointCount": 30,
+   "priceMinUsd": 0.0009,
+   "priceMaxUsd": 0.027,
+   "freeTierMonthlyLimit": 0,
+   "listingUrl": "https://apihub.io/marketplace/shopping-classifieds-game-catalog-data",
+   "openapiUrl": "https://apihub5.listingrail.com/openapi.json"
+  },
+  {
+   "slug": "social-ads-web-tools-data",
+   "name": "Social, Ads and Web Tools Data API: Instagram, TikTok, Facebook, Threads, Douyin",
+   "tool": "apihub_social_ads_web_tools_data",
+   "endpointCount": 43,
+   "priceMinUsd": 0.001645,
+   "priceMaxUsd": 0.093738,
+   "freeTierMonthlyLimit": 20,
+   "listingUrl": "https://apihub.io/marketplace/social-ads-web-tools-data",
+   "openapiUrl": "https://apihub7.listingrail.com/openapi.json"
+  },
+  {
+   "slug": "social-music-creator-data",
+   "name": "Social, Creator & Culture Data API: Telegram, X, Pinterest, Snapchat, Bilibili, Anime, Museums",
+   "tool": "apihub_social_music_creator_data",
+   "endpointCount": 32,
+   "priceMinUsd": 0.0009,
+   "priceMaxUsd": 0.02565,
+   "freeTierMonthlyLimit": 0,
+   "listingUrl": "https://apihub.io/marketplace/social-music-creator-data",
+   "openapiUrl": "https://apihub17.listingrail.com/openapi.json"
+  },
+  {
+   "slug": "stock-market-sec-filings-data",
+   "name": "Stock Market and SEC Filings Data API: Yahoo Finance quotes, fundamentals, EDGAR filings",
+   "tool": "apihub_stock_market_sec_filings_data",
+   "endpointCount": 2,
+   "priceMinUsd": 0.005,
+   "priceMaxUsd": 0.005023,
+   "freeTierMonthlyLimit": 20,
+   "listingUrl": "https://apihub.io/marketplace/stock-market-sec-filings-data",
+   "openapiUrl": "https://apihub2.listingrail.com/openapi.json"
+  }
+ ],
+ "openapiSpecs": [
+  {
+   "service": "ad-library-and-content-data",
+   "url": "https://apihub16.listingrail.com/openapi.json"
+  },
+  {
+   "service": "business-leads-contacts-data",
+   "url": "https://apihub3.listingrail.com/openapi.json"
+  },
+  {
+   "service": "business-software-macro-crypto-data",
+   "url": "https://apihub12.listingrail.com/openapi.json"
+  },
+  {
+   "service": "cars-vehicles-salvage-auction-data",
+   "url": "https://apihub10.listingrail.com/openapi.json"
+  },
+  {
+   "service": "cricket-live-scores-scorecards-data",
+   "url": "https://apihub15.listingrail.com/openapi.json"
+  },
+  {
+   "service": "developer-tools-datasets-crypto-data",
+   "url": "https://apihub13.listingrail.com/openapi.json"
+  },
+  {
+   "service": "jobs-data-boards-ats",
+   "url": "https://apihub4.listingrail.com/openapi.json"
+  },
+  {
+   "service": "open-data-research-sports",
+   "url": "https://apihub14.listingrail.com/openapi.json"
+  },
+  {
+   "service": "real-estate-listings-data",
+   "url": "https://apihub6.listingrail.com/openapi.json"
+  },
+  {
+   "service": "reddit-posts-comments-archive",
+   "url": "https://apihub.listingrail.com/openapi.json"
+  },
+  {
+   "service": "reviews-travel-transit-data",
+   "url": "https://apihub9.listingrail.com/openapi.json"
+  },
+  {
+   "service": "search-trends-keywords-seo-data",
+   "url": "https://apihub11.listingrail.com/openapi.json"
+  },
+  {
+   "service": "shopping-classifieds-game-catalog-data",
+   "url": "https://apihub5.listingrail.com/openapi.json"
+  },
+  {
+   "service": "social-ads-web-tools-data",
+   "url": "https://apihub7.listingrail.com/openapi.json"
+  },
+  {
+   "service": "social-music-creator-data",
+   "url": "https://apihub17.listingrail.com/openapi.json"
+  },
+  {
+   "service": "stock-market-sec-filings-data",
+   "url": "https://apihub2.listingrail.com/openapi.json"
+  }
+ ],
+ "links": {
+  "catalogue": "https://listingrail.com/apihub/",
+  "apisJson": "https://listingrail.com/apihub/apis.json",
+  "endpointsJson": "https://listingrail.com/apihub/endpoints.json",
+  "llmsTxt": "https://listingrail.com/apihub/llms.txt",
+  "readme": "https://listingrail.com/apihub/README.md",
+  "openSource": "https://github.com/benthepythondev00/apihub",
+  "glama": "https://glama.ai/mcp/connectors/io.github.benthepythondev00/apihub",
+  "apiHubMarketplace": "https://apihub.io/marketplace",
+  "apiHubMcpDocs": "https://apihub.io/docs/agents/mcp"
+ },
+ "updated": "2026-12-23"
+}
